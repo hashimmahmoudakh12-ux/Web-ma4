@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Al Maqam Al Mahmoud — a premium Islamic nasheed group rooted in authentic tradition, available for masajid, weddings, fundraisers, Eid events, mawlid gatherings, and community programs.">
+  <meta name="description" content="Al Maqam Al Mahmoud — devotional nasheeds for masajid, mawlids, weddings, and community gatherings, rooted in love of the Prophet ﷺ.">
   <title>Al Maqam Al Mahmoud | المقام المحمود</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -18,18 +18,12 @@
     <span class="logo-arabic">المقام المحمود</span>
     <span class="logo-english">Al Maqam Al Mahmoud</span>
   </a>
-
   <ul class="nav-links" role="list">
     <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="booking.html">Booking</a></li>
-    <li><a href="contact.html">Contact</a></li>
-    <li><a href="lyrics/mawlid-sept/">Lyrics</a></li>
-    <li><a href="promoters.html">Promoters</a></li>
+    <li><a href="#listen">Listen</a></li>
     <li><a href="team.html">Team</a></li>
   </ul>
-
   <a href="booking.html" class="nav-book" aria-label="Book Al Maqam Al Mahmoud">Book Us</a>
-
   <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -38,335 +32,220 @@
 <!-- ── MOBILE MENU ────────────────────────────── -->
 <div class="nav-mobile" role="dialog" aria-label="Mobile navigation">
   <a href="index.html">Home</a>
-  <a href="booking.html">Booking</a>
-  <a href="contact.html">Contact</a>
-  <a href="lyrics/mawlid-sept/">Lyrics</a>
-  <a href="promoters.html">Promoters</a>
+  <a href="#listen">Listen</a>
   <a href="team.html">Team</a>
   <a href="booking.html" class="nav-book">Book Us</a>
 </div>
 
 <!-- ── HERO ───────────────────────────────────── -->
-<section class="hero" aria-label="Hero">
+<section class="hero hero-v2" aria-label="Al Maqam Al Mahmoud">
+
+  <!-- Full-bleed background photo -->
   <img
-    class="hero-image"
+    class="hero-image hero-image-v2"
     src="public/images/group-photo.jpeg"
     alt=""
     aria-hidden="true"
     fetchpriority="high"
     decoding="async"
   >
-  <div class="geo-pattern" aria-hidden="true"></div>
-  <div class="hero-bg" aria-hidden="true"></div>
 
-  <div class="hero-inner">
-    <span class="hero-badge">Est. in the Prophetic Tradition</span>
+  <!-- Dark emerald gradient overlay -->
+  <div class="hero-overlay-v2" aria-hidden="true"></div>
 
+  <!-- Subtle tiling geo pattern -->
+  <div class="geo-pattern hero-geo-bg" aria-hidden="true"></div>
+
+  <!-- Gold 8-pointed star that draws itself in once on load -->
+  <svg class="hero-star-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <polygon class="hero-star-path"
+      points="120,67.2 128.2,100.1 157.4,82.6 139.9,111.8 172.8,120 139.9,128.2 157.4,157.4 128.2,139.9 120,172.8 111.8,139.9 82.6,157.4 100.1,128.2 67.2,120 100.1,111.8 82.6,82.6 111.8,100.1"/>
+  </svg>
+
+  <!-- Liquid-glass card -->
+  <div class="hero-card">
     <h1 class="hero-arabic" lang="ar">المقام المحمود</h1>
+    <p class="hero-latin">Al Maqam Al Mahmoud</p>
+    <p class="hero-tagline">Devotional nasheeds, rooted in love of the Prophet ﷺ — for masajid, mawlids, weddings and communities.</p>
+    <a href="booking.html" class="btn-primary hero-btn">Book Us</a>
+  </div>
 
-    <p class="hero-title">Al Maqam Al Mahmoud</p>
+</section>
 
-    <p class="hero-tagline">
-      Devotional nasheeds rooted in the luminous tradition of the Prophet,<br>
-      peace and blessings be upon him — sung for the hearts of the believers.
+<!-- ── LISTEN ─────────────────────────────────── -->
+<section id="listen" class="section section-dark listen-section" aria-labelledby="listen-heading">
+  <div class="geo-pattern-sm" aria-hidden="true"></div>
+  <div class="container" style="position:relative;z-index:1;">
+
+    <div class="section-header reveal">
+      <span class="section-eyebrow">As Heard</span>
+      <h2 class="section-title" id="listen-heading">Listen</h2>
+      <div class="gold-divider" aria-hidden="true">
+        <span class="diamond-sm"></span><span class="diamond"></span><span class="diamond-sm"></span>
+      </div>
+    </div>
+
+    <div class="listen-row">
+
+      <!-- ── CLIP 1 ───────────────────────────────────────────────────────
+           To use a local video:    uncomment the <source> line, set the src.
+           To use an Instagram embed: remove the <video> element entirely and
+           paste an Instagram <blockquote class="instagram-media"...> in its place.
+      ─────────────────────────────────────────────────────────────────── -->
+      <div class="listen-card reveal">
+        <div class="listen-media">
+          <video class="listen-video" muted loop playsinline preload="none">
+            <!-- <source src="public/videos/clip-1.mp4" type="video/mp4"> -->
+          </video>
+          <div class="listen-placeholder" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Add clip 1</span>
+          </div>
+          <button class="listen-unmute" aria-label="Unmute" data-muted="true" hidden>
+            <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+        </div>
+        <p class="listen-label">Performance — Clip 1</p>
+      </div>
+
+      <!-- ── CLIP 2 ───────────────────────────────────────────────────────
+           Replace the <video> with your second clip, or an Instagram embed.
+      ─────────────────────────────────────────────────────────────────── -->
+      <div class="listen-card reveal reveal-delay-1">
+        <div class="listen-media">
+          <video class="listen-video" muted loop playsinline preload="none">
+            <!-- <source src="public/videos/clip-2.mp4" type="video/mp4"> -->
+          </video>
+          <div class="listen-placeholder" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Add clip 2</span>
+          </div>
+          <button class="listen-unmute" aria-label="Unmute" data-muted="true" hidden>
+            <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+        </div>
+        <p class="listen-label">Performance — Clip 2</p>
+      </div>
+
+      <!-- ── CLIP 3 ───────────────────────────────────────────────────────
+           Replace the <video> with your third clip, or an Instagram embed.
+      ─────────────────────────────────────────────────────────────────── -->
+      <div class="listen-card reveal reveal-delay-2">
+        <div class="listen-media">
+          <video class="listen-video" muted loop playsinline preload="none">
+            <!-- <source src="public/videos/clip-3.mp4" type="video/mp4"> -->
+          </video>
+          <div class="listen-placeholder" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Add clip 3</span>
+          </div>
+          <button class="listen-unmute" aria-label="Unmute" data-muted="true" hidden>
+            <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+            <svg class="icon-unmuted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+        </div>
+        <p class="listen-label">Performance — Clip 3</p>
+      </div>
+
+    </div>
+
+    <p class="reveal" style="text-align:center;margin-top:2.5rem;font-family:var(--font-serif);font-size:0.95rem;color:var(--cream-muted);font-style:italic;">
+      Follow
+      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);font-style:normal;">@almaqamalmahmoud</a>
+      on Instagram for more.
     </p>
 
-    <div class="hero-ctas">
-      <a href="booking.html" class="btn-primary">Book Us</a>
-      <a href="#story" class="btn-outline">Our Story</a>
-    </div>
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-    <span>Scroll</span>
-    <div class="hero-scroll-line"></div>
   </div>
 </section>
 
-<!-- ── OUR STORY ──────────────────────────────── -->
+<!-- ── STORY ───────────────────────────────────── -->
 <section id="story" class="section section-dark" aria-labelledby="story-heading">
   <div class="geo-pattern-sm" aria-hidden="true"></div>
-  <div class="container">
-
-    <div class="section-header reveal">
-      <span class="section-eyebrow">Who We Are</span>
-      <h2 class="section-title" id="story-heading">Our Story</h2>
-      <div class="gold-divider" aria-hidden="true">
-        <span class="diamond-sm"></span>
-        <span class="diamond"></span>
-        <span class="diamond-sm"></span>
-      </div>
-    </div>
-
-    <div class="story-grid story-grid-single">
-
-      <!-- Story Text -->
-      <div class="story-content reveal reveal-delay-1">
-        <p class="arabic-quote" lang="ar">
-          "وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ"
-        </p>
-        <p style="font-family: var(--font-serif); font-size: 0.9rem; font-style: italic; color: var(--cream-muted); text-align: right; margin-bottom: 2rem; direction: ltr;">
-          "And remember Allah often that you may succeed." — Al-Anfal 8:45
-        </p>
-
-        <p class="story-body">
-          Al Maqam Al Mahmoud was born from a deep love of the Prophetic tradition and a longing to revive the art of devotional nasheeds in the hearts of our communities. We are a group of brothers united by love of the Prophet, peace and blessings be upon him, and a sincere desire to bring beauty and remembrance into every gathering we serve.
-        </p>
-        <p class="story-body">
-          Our name — The Praised Station — is drawn from the Quran, a reference to the supreme intercession granted to the Beloved of Allah. Every nasheed we perform is an act of love, a vessel of dhikr, and an invitation for listeners to draw closer to their Creator.
-        </p>
-        <p class="story-body">
-          We perform at masajid, community dinners, mawlid gatherings, Islamic weddings, fundraisers, Eid celebrations, and educational events. Our repertoire spans classical Arabic nasheeds and original compositions — all a cappella, all from the heart.
-        </p>
-
-        <div class="story-tags" role="list" aria-label="Event types">
-          <span class="story-tag" role="listitem">Masajid Events</span>
-          <span class="story-tag" role="listitem">Mawlid Gatherings</span>
-          <span class="story-tag" role="listitem">Islamic Weddings</span>
-          <span class="story-tag" role="listitem">Fundraisers</span>
-          <span class="story-tag" role="listitem">Eid Celebrations</span>
-          <span class="story-tag" role="listitem">Community Programs</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Group photo -->
-    <div class="story-group-photo reveal" style="margin-top:3.5rem;">
-      <img
-        src="public/images/madinah-photo.jpeg"
-        alt="Members of Al Maqam Al Mahmoud inside the Prophet's Mosque, Madinah"
-        loading="lazy"
-        class="story-group-img"
-      >
-    </div>
-
-  </div>
-</section>
-
-<!-- ── DIVIDER ─────────────────────────────────── -->
-<div class="gold-divider" style="padding: 0 3rem; max-width: 100%;" aria-hidden="true">
-  <span class="diamond-sm" style="background:var(--gold);transform:rotate(45deg);width:5px;height:5px;"></span>
-  <span class="diamond"    style="background:var(--gold);transform:rotate(45deg);width:9px;height:9px;"></span>
-  <span class="diamond-sm" style="background:var(--gold);transform:rotate(45deg);width:5px;height:5px;"></span>
-</div>
-
-<!-- ── QURAN TEACHING ─────────────────────────── -->
-<section class="section section-dark" aria-labelledby="teacher-heading">
-  <div class="geo-pattern-sm" aria-hidden="true"></div>
   <div class="container" style="position:relative;z-index:1;">
+    <div class="story-v2">
 
-    <div class="section-header reveal" style="margin-bottom:3rem;">
-      <span class="section-eyebrow">Quranic Instruction</span>
-      <h2 class="section-title" id="teacher-heading">Learn the Quran</h2>
-      <div class="gold-divider" aria-hidden="true">
-        <span class="diamond-sm"></span><span class="diamond"></span><span class="diamond-sm"></span>
-      </div>
-    </div>
-
-    <div class="teacher-grid">
-
-      <div class="teacher-image-wrap reveal">
+      <div class="story-v2-photo reveal">
         <img
-          class="teacher-photo"
-          src="public/images/imam-yaseen.jpeg"
-          alt="Imam Yaseen Mahmoud, Quran teacher"
-          loading="lazy"
-          width="340"
-        >
-      </div>
-
-      <div class="teacher-body reveal reveal-delay-2">
-        <p class="teacher-name" lang="ar">الإمام ياسين محمود</p>
-        <p class="teacher-title">Imam Yaseen Mahmoud &mdash; Quran Teacher</p>
-
-        <p class="section-subtitle" style="margin:0 0 1.25rem;text-align:left;">
-          Imam Yaseen offers private and group Quran lessons rooted in the classical tradition — covering proper recitation, the rules of Tajweed, and guided memorisation for students at every level, from complete beginners to those wishing to deepen and refine their recitation.
-        </p>
-        <p class="section-subtitle" style="margin:0 0 1.75rem;text-align:left;">
-          Lessons are conducted with patience, clarity, and a deep love for the Book of Allah — suitable for all ages, in sha Allah.
-        </p>
-
-        <div class="teacher-tags" role="list" aria-label="Lesson types">
-          <span class="teacher-tag" role="listitem">Recitation</span>
-          <span class="teacher-tag" role="listitem">Tajweed</span>
-          <span class="teacher-tag" role="listitem">Memorisation</span>
-          <span class="teacher-tag" role="listitem">Beginners Welcome</span>
-          <span class="teacher-tag" role="listitem">Private &amp; Group</span>
-        </div>
-
-        <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;margin-top:0.5rem;">
-          <a href="booking.html" class="btn-primary" style="display:inline-block;">
-            Book a Lesson
-          </a>
-          <a href="https://www.instagram.com/qultivated" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(212,175,55,0.75);text-decoration:none;transition:color 0.2s;" aria-label="Imam Yaseen on Instagram">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5"/>
-              <circle cx="12" cy="12" r="4.5"/>
-              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
-            </svg>
-            @qultivated
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── DIVIDER ─────────────────────────────────── -->
-<div class="gold-divider" style="padding: 0 3rem; max-width: 100%;" aria-hidden="true">
-  <span class="diamond-sm" style="background:var(--gold);transform:rotate(45deg);width:5px;height:5px;"></span>
-  <span class="diamond"    style="background:var(--gold);transform:rotate(45deg);width:9px;height:9px;"></span>
-  <span class="diamond-sm" style="background:var(--gold);transform:rotate(45deg);width:5px;height:5px;"></span>
-</div>
-
-<!-- ── FEATURED VIDEO ─────────────────────────── -->
-<section class="section video-section" aria-labelledby="video-heading">
-  <div class="geo-pattern-sm" aria-hidden="true"></div>
-  <div class="container">
-
-    <div class="section-header reveal">
-      <span class="section-eyebrow">As Heard &amp; Seen</span>
-      <h2 class="section-title" id="video-heading">A Glimpse of Our Work</h2>
-      <div class="gold-divider" aria-hidden="true">
-        <span class="diamond-sm"></span>
-        <span class="diamond"></span>
-        <span class="diamond-sm"></span>
-      </div>
-      <p class="section-subtitle" style="margin: 0 auto; text-align: center;">
-        Follow us on Instagram to witness the devotion, the presence, and the community we are blessed to serve.
-      </p>
-    </div>
-
-    <div class="video-frame-wrapper reveal reveal-delay-2">
-      <blockquote
-        class="instagram-media"
-        data-instgrm-permalink="https://www.instagram.com/reel/DTMnGKbjkWV/?utm_source=ig_embed&amp;utm_campaign=loading"
-        data-instgrm-version="14"
-        style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:440px;min-width:326px;padding:0;width:calc(100% - 2px);"
-        aria-label="Featured reel from @almaqamalmahmoud on Instagram">
-      </blockquote>
-      <script async src="//www.instagram.com/embed.js"></script>
-    </div>
-
-    <div class="video-caption reveal reveal-delay-3">
-      <p>To witness more, follow <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);">@almaqamalmahmoud</a> on Instagram.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ── DIVIDER ─────────────────────────────────── -->
-<div class="gold-divider" style="padding: 0 3rem; max-width: 100%;" aria-hidden="true">
-  <span class="diamond-sm" style="background:var(--gold);transform:rotate(45deg);width:5px;height:5px;"></span>
-  <span class="diamond"    style="background:var(--gold);transform:rotate(45deg);width:9px;height:9px;"></span>
-  <span class="diamond-sm" style="background:var(--gold);transform:rotate(45deg);width:5px;height:5px;"></span>
-</div>
-
-<!-- ── SPONSOR ────────────────────────────────── -->
-<section class="section section-mid" aria-labelledby="sponsor-heading">
-  <div class="container">
-
-    <div class="section-header reveal">
-      <span class="section-eyebrow">Official Sponsor</span>
-      <h2 class="section-title" id="sponsor-heading">Ihsan Attire</h2>
-      <div class="gold-divider" aria-hidden="true">
-        <span class="diamond-sm"></span><span class="diamond"></span><span class="diamond-sm"></span>
-      </div>
-    </div>
-
-    <div class="sponsor-grid reveal reveal-delay-1">
-
-      <div class="sponsor-photo-wrap">
-        <img
-          src="public/images/talha-ames.jpeg"
-          alt="Talha Ames wearing Ihsan Attire"
-          class="sponsor-photo"
+          class="story-v2-img"
+          src="public/images/madinah-photo.jpeg"
+          alt="Members of Al Maqam Al Mahmoud in Madinah"
           loading="lazy"
         >
       </div>
 
-      <div class="sponsor-body">
-        <p style="font-family:var(--font-display);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(212,175,55,0.6);margin-bottom:0.6rem;">Official Sponsor</p>
-        <h3 style="font-family:var(--font-display);font-size:clamp(1.3rem,2vw,1.7rem);letter-spacing:0.04em;color:var(--cream);margin-bottom:1.25rem;">Talha Ames</h3>
-        <p style="font-family:var(--font-serif);font-size:1.05rem;color:var(--cream-muted);line-height:1.85;margin-bottom:1.75rem;">
-          Talha Ames is one of our official duff players and the face behind Ihsan Attire — a brand rooted in Islamic elegance, proudly worn by Al Maqam Al Mahmoud at performances and gatherings.
+      <div class="story-v2-text reveal reveal-delay-2">
+        <span class="section-eyebrow">Who We Are</span>
+        <h2 class="section-title" id="story-heading">Our Story</h2>
+
+        <p class="story-body">
+          Al Maqam Al Mahmoud was born from love of the Prophet, peace and blessings be upon him, and a longing to bring devotional nasheeds back to our communities. We are brothers united by that love — performing at masajid, mawlids, weddings, and community gatherings, all from the heart.
         </p>
-        <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
-          <a href="talha-shawls.html" class="btn-outline" style="display:inline-block;">Learn More</a>
-          <a href="https://www.instagram.com/talhaames" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(212,175,55,0.75);text-decoration:none;transition:color 0.2s;" aria-label="Talha Ames on Instagram">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5"/>
-              <circle cx="12" cy="12" r="4.5"/>
-              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
-            </svg>
-            @talhaames
-          </a>
-        </div>
+        <p class="story-body">
+          Our name — the Praised Station — is from the Quran: a reference to the supreme intercession granted to the Beloved of Allah. Every nasheed is an act of love, an invitation to draw closer.
+        </p>
+
+        <blockquote class="story-ayah">
+          <p class="story-ayah-ar" lang="ar">وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ</p>
+          <cite class="story-ayah-en">"And remember Allah often that you may succeed." — Al-Anfal 8:45</cite>
+        </blockquote>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- ── AVAILABILITY CALENDAR ───────────────────── -->
-<section class="section section-mid" aria-labelledby="home-cal-heading">
+<!-- ── WE PERFORM AT ────────────────────────────── -->
+<div class="perform-at" role="region" aria-label="Events we perform at">
   <div class="container">
-
-    <div class="section-header reveal">
-      <span class="section-eyebrow">Availability</span>
-      <h2 class="section-title" id="home-cal-heading">Check a Date</h2>
-      <div class="gold-divider" aria-hidden="true">
-        <span class="diamond-sm"></span><span class="diamond"></span><span class="diamond-sm"></span>
-      </div>
-      <p class="section-subtitle" style="margin:0 auto 2.5rem;text-align:center;">
-        Browse the calendar below. Select any date to go to our booking page and reserve your time.
-      </p>
-    </div>
-
-    <div class="home-cal reveal reveal-delay-1">
-      <div class="home-cal-corner home-cal-corner-tl" aria-hidden="true"></div>
-      <div class="home-cal-corner home-cal-corner-tr" aria-hidden="true"></div>
-      <div class="home-cal-corner home-cal-corner-bl" aria-hidden="true"></div>
-      <div class="home-cal-corner home-cal-corner-br" aria-hidden="true"></div>
-
-      <div class="home-cal-nav">
-        <button class="home-cal-arrow" id="home-cal-prev" aria-label="Previous month">&#8592;</button>
-        <span class="home-cal-month" id="home-cal-month"></span>
-        <button class="home-cal-arrow" id="home-cal-next" aria-label="Next month">&#8594;</button>
-      </div>
-
-      <div class="home-cal-weekdays" aria-hidden="true">
-        <span>Sun</span><span>Mon</span><span>Tue</span>
-        <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-      </div>
-
-      <div class="home-cal-days" id="home-cal-days" role="grid" aria-label="Calendar dates"></div>
-
-      <p class="home-cal-hint">Select a date to proceed to booking</p>
-    </div>
-
+    <ul class="perform-at-list reveal" role="list">
+      <li>Masajid</li>
+      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li>Mawlid</li>
+      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li>Weddings</li>
+      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li>Fundraisers</li>
+      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li>Eid</li>
+      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li>Community Programs</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<!-- ── CTA BANNER ──────────────────────────────── -->
-<section class="cta-banner" aria-labelledby="cta-heading">
+<!-- ── CLOSING CTA ─────────────────────────────── -->
+<section class="cta-simple" aria-label="Book us">
   <div class="geo-pattern" aria-hidden="true"></div>
-  <div class="container" style="position:relative;z-index:1;">
+  <div class="container" style="position:relative;z-index:1;text-align:center;">
     <div class="reveal">
-      <p class="arabic-display" lang="ar">هل تريد أن تحجز معنا؟</p>
-      <h2 class="section-title" id="cta-heading" style="margin-bottom:0.75rem;">Bring the Tradition to Your Event</h2>
-      <div class="gold-divider" aria-hidden="true" style="margin:1.5rem auto;">
-        <span class="diamond-sm"></span><span class="diamond"></span><span class="diamond-sm"></span>
-      </div>
-      <p class="section-subtitle" style="margin: 0 auto 2.5rem; text-align:center;">
-        We would be honoured to serve your community. Reach out to us and let us discuss how we can bring devotion, beauty, and remembrance to your gathering.
-      </p>
-      <div style="display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;">
-        <a href="booking.html" class="btn-primary">Check Availability &amp; Book</a>
-        <a href="contact.html" class="btn-outline">Send an Enquiry</a>
-      </div>
+      <p class="cta-simple-line">Bring devotional nasheeds to your gathering.</p>
+      <a href="booking.html" class="btn-primary" style="margin-top:2rem;display:inline-block;">Book Us</a>
     </div>
   </div>
 </section>
@@ -378,22 +257,25 @@
     <div class="footer-brand">
       <span class="logo-arabic" lang="ar">المقام المحمود</span>
       <span class="logo-english">Al Maqam Al Mahmoud</span>
-      <p>A premium Islamic nasheed group rooted in the luminous Prophetic tradition — serving masajid, families, and communities with devotion, beauty, and love.</p>
+      <p>Devotional nasheeds for masajid, mawlids, weddings, and communities — rooted in the Prophetic tradition.</p>
     </div>
 
     <nav aria-label="Footer navigation">
-      <p class="footer-heading">Navigation</p>
+      <p class="footer-heading">Navigate</p>
       <ul class="footer-links" role="list">
         <li><a href="index.html">Home</a></li>
         <li><a href="booking.html">Booking</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="promoters.html">Promoters</a></li>
+        <li><a href="lyrics/mawlid-sept/">Lyrics</a></li>
       </ul>
     </nav>
 
     <div>
-      <p class="footer-heading">Connect With Us</p>
+      <p class="footer-heading">Connect</p>
       <div class="footer-social">
-        <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @almaqamalmahmoud">
+        <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <span class="social-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5"/>
@@ -403,40 +285,102 @@
           </span>
           @almaqamalmahmoud
         </a>
-        <a href="contact.html" aria-label="Contact us by email">
+        <a href="quran.html">
           <span class="social-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <polyline points="2,4 12,14 22,4"/>
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
           </span>
-          Send an Enquiry
+          Quran Lessons · Imam Yaseen
         </a>
-        <a href="booking.html" aria-label="Check our booking availability">
+        <a href="talha-shawls.html">
           <span class="social-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2"/>
-              <line x1="3" y1="9" x2="21" y2="9"/>
-              <line x1="8" y1="2" x2="8" y2="6"/>
-              <line x1="16" y1="2" x2="16" y2="6"/>
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
           </span>
-          Check Availability
+          Dressed by Ihsan Attire
         </a>
       </div>
     </div>
 
   </div>
-
   <div class="footer-bottom">
     <p>&copy; <span id="footer-year"></span> Al Maqam Al Mahmoud. All rights reserved.</p>
     <span class="footer-arabic" lang="ar">صلِّ على النبي</span>
   </div>
 </footer>
 
+<!-- ── MOBILE FLOATING PILL ────────────────────── -->
+<a href="booking.html" class="mobile-book-pill" id="mobile-pill" aria-label="Book Al Maqam Al Mahmoud" hidden>
+  Book Us
+</a>
+
 <script src="script.js"></script>
 <script>
   document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // ── Mobile pill: show after hero scrolls out of view ──────────────────
+  (function () {
+    var hero = document.querySelector('.hero-v2');
+    var pill = document.getElementById('mobile-pill');
+    if (!hero || !pill) return;
+    function updatePill() {
+      if (hero.getBoundingClientRect().bottom < 0) {
+        pill.removeAttribute('hidden');
+      } else {
+        pill.setAttribute('hidden', '');
+      }
+    }
+    window.addEventListener('scroll', updatePill, { passive: true });
+    updatePill();
+  })();
+
+  // ── Listen section: autoplay when in view, tap to unmute ──────────────
+  (function () {
+    var cards = document.querySelectorAll('.listen-card');
+    if (!cards.length) return;
+
+    var vidObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target.querySelector('.listen-video');
+        if (!video) return;
+        var hasSource = video.querySelector('source[src]') || (video.src && video.src !== window.location.href);
+        if (!hasSource) return;
+        if (entry.isIntersecting) {
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+
+    cards.forEach(function (card) {
+      var video = card.querySelector('.listen-video');
+      var btn = card.querySelector('.listen-unmute');
+      var placeholder = card.querySelector('.listen-placeholder');
+
+      var hasSource = video && (video.querySelector('source[src]') || (video.src && video.src !== window.location.href));
+
+      if (hasSource) {
+        if (placeholder) placeholder.style.display = 'none';
+        if (btn) btn.removeAttribute('hidden');
+        vidObserver.observe(card);
+      }
+
+      if (video && btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var nowMuted = btn.getAttribute('data-muted') === 'true';
+          video.muted = !nowMuted;
+          btn.setAttribute('data-muted', String(!nowMuted));
+          btn.querySelector('.icon-muted').style.display = nowMuted ? 'none' : '';
+          btn.querySelector('.icon-unmuted').style.display = nowMuted ? '' : 'none';
+          btn.setAttribute('aria-label', nowMuted ? 'Mute' : 'Unmute');
+        });
+      }
+    });
+  })();
 </script>
 </body>
 </html>
