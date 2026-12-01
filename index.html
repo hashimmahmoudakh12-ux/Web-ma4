@@ -19,7 +19,9 @@
     <span class="logo-english">Al Maqam Al Mahmoud</span>
   </a>
   <ul class="nav-links" role="list">
-    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#watch">Watch</a></li>
+    <li><a href="quran.html">Quran</a></li>
   </ul>
   <a href="booking.html" class="nav-book" aria-label="Book Al Maqam Al Mahmoud">Book Us</a>
   <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
@@ -29,124 +31,200 @@
 
 <!-- ── MOBILE MENU ────────────────────────────── -->
 <div class="nav-mobile" role="dialog" aria-label="Mobile navigation">
-  <a href="index.html">Home</a>
+  <a href="#story">Story</a>
+  <a href="#watch">Watch</a>
+  <a href="quran.html">Quran</a>
   <a href="booking.html" class="nav-book">Book Us</a>
 </div>
 
 <!-- ── HERO ───────────────────────────────────── -->
-<section class="hero hero-v2" aria-label="Al Maqam Al Mahmoud">
+<section class="hero-v3" aria-label="Al Maqam Al Mahmoud">
 
-  <!-- Full-bleed background photo -->
-  <img
-    class="hero-image hero-image-v2"
-    src="public/images/group-photo.jpeg"
-    alt=""
-    aria-hidden="true"
-    fetchpriority="high"
-    decoding="async"
-  >
+  <!-- Ken Burns background — slow scale 1 → 1.08 over 20s -->
+  <div class="hero-v3-bg" aria-hidden="true">
+    <img
+      class="hero-v3-img"
+      src="public/images/madinah-photo.jpeg"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </div>
 
   <!-- Dark emerald gradient overlay -->
-  <div class="hero-overlay-v2" aria-hidden="true"></div>
+  <div class="hero-v3-overlay" aria-hidden="true"></div>
 
   <!-- Subtle tiling geo pattern -->
-  <div class="geo-pattern hero-geo-bg" aria-hidden="true"></div>
+  <div class="hero-v3-geo" aria-hidden="true"></div>
 
-  <!-- Gold 8-pointed star that draws itself in once on load -->
-  <svg class="hero-star-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-    <polygon class="hero-star-path"
-      points="120,67.2 128.2,100.1 157.4,82.6 139.9,111.8 172.8,120 139.9,128.2 157.4,157.4 128.2,139.9 120,172.8 111.8,139.9 82.6,157.4 100.1,128.2 67.2,120 100.1,111.8 82.6,82.6 111.8,100.1"/>
-  </svg>
-
-  <!-- Liquid-glass card -->
-  <div class="hero-card">
-    <h1 class="hero-arabic" lang="ar">المقام المحمود</h1>
-    <p class="hero-latin">Al Maqam Al Mahmoud</p>
-    <p class="hero-tagline">Devotional nasheeds, rooted in love of the Prophet ﷺ — for masajid, mawlids, weddings and communities.</p>
-    <a href="booking.html" class="btn-primary hero-btn">Book Us</a>
-  </div>
-
-</section>
-
-<!-- ── FEATURED REEL ─────────────────────────── -->
-<section class="section section-dark" aria-label="Featured reel">
-  <div class="container" style="max-width:540px;text-align:center;">
-    <div class="reveal">
-      <span class="section-eyebrow" style="display:block;margin-bottom:1.75rem;">As Heard</span>
-      <div style="margin:0 auto;max-width:480px;min-height:600px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 72px rgba(0,0,0,0.6);border:1px solid rgba(212,175,55,0.2);background:#0E4A37;">
-        <blockquote
-          class="instagram-media"
-          data-instgrm-permalink="https://www.instagram.com/reel/DczAApOBhYP/"
-          data-instgrm-version="14"
-          style="margin:0 auto;max-width:480px;width:100%;border-radius:0;">
-        </blockquote>
-      </div>
+  <!-- Content -->
+  <div class="hero-v3-content">
+    <h1 class="hero-v3-arabic" lang="ar">المقام المحمود</h1>
+    <p class="hero-v3-latin">Al Maqam Al Mahmoud</p>
+    <p class="hero-v3-tagline">Devotional nasheeds in the Prophetic tradition.</p>
+    <div class="hero-v3-ctas">
+      <a href="booking.html" class="btn-primary">Book Us</a>
+      <a href="#story" class="btn-outline">Our Story</a>
     </div>
   </div>
+
 </section>
 
 <!-- ── STORY ───────────────────────────────────── -->
-<section id="story" class="section section-dark" aria-labelledby="story-heading">
-  <div class="geo-pattern-sm" aria-hidden="true"></div>
-  <div class="container" style="position:relative;z-index:1;">
-    <div class="story-v2">
+<section id="story" class="story-v3-section" aria-labelledby="story-heading">
+  <!-- 5% opacity geo pattern — this section only -->
+  <div class="story-v3-geo" aria-hidden="true"></div>
+  <div class="container story-v3-grid">
 
-      <div class="story-v2-photo reveal">
+    <!-- Left: Ayah -->
+    <div class="story-v3-ayah reveal">
+      <div class="story-v3-ayah-inner">
+        <p class="story-v3-ayah-ar" lang="ar">وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ</p>
+        <p class="story-v3-ayah-en">"And remember Allah often that you may succeed." — Al-Anfal 8:45</p>
+      </div>
+    </div>
+
+    <!-- Right: Text + photo -->
+    <div class="story-v3-right reveal reveal-delay-2">
+      <span class="section-eyebrow">Who We Are</span>
+      <h2 class="section-title" id="story-heading">Our Story</h2>
+      <p class="story-v3-body">
+        Al Maqam Al Mahmoud was born from love of the Prophet ﷺ and a longing to bring devotional nasheeds back to our communities. We are brothers united by that love — performing at masajid, mawlids, weddings, and community gatherings, all from the heart.
+      </p>
+      <div class="story-v3-photo-wrap">
         <img
-          class="story-v2-img"
-          src="public/images/madinah-photo.jpeg"
-          alt="Members of Al Maqam Al Mahmoud in Madinah"
+          class="story-v3-photo"
+          src="public/images/group-photo.jpeg"
+          alt="Al Maqam Al Mahmoud at a gathering"
           loading="lazy"
         >
       </div>
-
-      <div class="story-v2-text reveal reveal-delay-2">
-        <span class="section-eyebrow">Who We Are</span>
-        <h2 class="section-title" id="story-heading">Our Story</h2>
-
-        <p class="story-body">
-          Al Maqam Al Mahmoud was born from love of the Prophet, peace and blessings be upon him, and a longing to bring devotional nasheeds back to our communities. We are brothers united by that love — performing at masajid, mawlids, weddings, and community gatherings, all from the heart.
-        </p>
-        <p class="story-body">
-          Our name — the Praised Station — is from the Quran: a reference to the supreme intercession granted to the Beloved of Allah. Every nasheed is an act of love, an invitation to draw closer.
-        </p>
-
-        <blockquote class="story-ayah">
-          <p class="story-ayah-ar" lang="ar">وَاذْكُرُوا اللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ</p>
-          <cite class="story-ayah-en">"And remember Allah often that you may succeed." — Al-Anfal 8:45</cite>
-        </blockquote>
-      </div>
-
     </div>
+
   </div>
 </section>
 
-<!-- ── WE PERFORM AT ────────────────────────────── -->
-<div class="perform-at" role="region" aria-label="Events we perform at">
+<!-- ── WATCH & LISTEN ───────────────────────────── -->
+<section id="watch" class="watch-section section-dark" aria-labelledby="watch-heading">
   <div class="container">
-    <ul class="perform-at-list reveal" role="list">
+
+    <div class="watch-header reveal">
+      <span class="section-eyebrow">On Your Screen</span>
+      <h2 class="section-title" id="watch-heading">Watch &amp; Listen</h2>
+      <div class="watch-gold-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="watch-grid">
+
+      <!--
+        HOW TO ADD A VIDEO LATER — replace the contents of .watch-card-media:
+
+        Option A — local video file:
+          <video src="public/videos/your-reel.mp4" autoplay muted loop playsinline
+                 style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+
+        Option B — Instagram Reel embed:
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/YOUR_REEL_ID/"
+            data-instgrm-version="14"
+            style="margin:0;width:100%;border-radius:0;"></blockquote>
+          Then add to the bottom of this page:
+          <script async src="//www.instagram.com/embed.js"></script>
+
+        When a real video is in, remove .watch-card-play and .watch-card-soon from that card.
+      -->
+
+      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer"
+         class="watch-card reveal" aria-label="Al Maqam Al Mahmoud on Instagram">
+        <div class="watch-card-media">
+          <!-- swap this img for a <video> or Instagram embed when ready -->
+          <img class="watch-card-img" src="public/images/group-photo.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <div class="watch-card-overlay" aria-hidden="true"></div>
+          <div class="watch-card-play" aria-hidden="true">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+              <path d="M0 0L20 12L0 24V0Z"/>
+            </svg>
+          </div>
+          <span class="watch-card-soon">Coming soon</span>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer"
+         class="watch-card reveal reveal-delay-1" aria-label="Al Maqam Al Mahmoud on Instagram">
+        <div class="watch-card-media">
+          <img class="watch-card-img" src="public/images/madinah-photo.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <div class="watch-card-overlay" aria-hidden="true"></div>
+          <div class="watch-card-play" aria-hidden="true">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+              <path d="M0 0L20 12L0 24V0Z"/>
+            </svg>
+          </div>
+          <span class="watch-card-soon">Coming soon</span>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer"
+         class="watch-card reveal reveal-delay-2" aria-label="Al Maqam Al Mahmoud on Instagram">
+        <div class="watch-card-media">
+          <img class="watch-card-img" src="public/images/group-photo.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <div class="watch-card-overlay" aria-hidden="true"></div>
+          <div class="watch-card-play" aria-hidden="true">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+              <path d="M0 0L20 12L0 24V0Z"/>
+            </svg>
+          </div>
+          <span class="watch-card-soon">Coming soon</span>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="watch-ig-line reveal">
+      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer" class="watch-ig-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4.5"/>
+          <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+        </svg>
+        @almaqamalmahmoud
+      </a>
+    </p>
+
+  </div>
+</section>
+
+<!-- ── WHERE WE SERVE ──────────────────────────── -->
+<div class="serve-section" role="region" aria-label="Events we perform at">
+  <div class="container">
+    <ul class="serve-list reveal" role="list">
       <li>Masajid</li>
-      <li class="perform-at-dot" aria-hidden="true">·</li>
-      <li>Mawlid</li>
-      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li class="serve-div" aria-hidden="true"></li>
       <li>Weddings</li>
-      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li class="serve-div" aria-hidden="true"></li>
+      <li>Mawlid</li>
+      <li class="serve-div" aria-hidden="true"></li>
       <li>Fundraisers</li>
-      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li class="serve-div" aria-hidden="true"></li>
       <li>Eid</li>
-      <li class="perform-at-dot" aria-hidden="true">·</li>
+      <li class="serve-div" aria-hidden="true"></li>
       <li>Community Programs</li>
     </ul>
   </div>
 </div>
 
-<!-- ── CLOSING CTA ─────────────────────────────── -->
-<section class="cta-simple" aria-label="Book us">
+<!-- ── BOOK CTA ─────────────────────────────────── -->
+<section class="book-cta-section" aria-label="Book Al Maqam Al Mahmoud">
   <div class="geo-pattern" aria-hidden="true"></div>
   <div class="container" style="position:relative;z-index:1;text-align:center;">
     <div class="reveal">
-      <p class="cta-simple-line">Bring devotional nasheeds to your gathering.</p>
-      <a href="booking.html" class="btn-primary" style="margin-top:2rem;display:inline-block;">Book Us</a>
+      <p class="book-cta-arabic" lang="ar">هل تريد أن تحجز معنا؟</p>
+      <h2 class="book-cta-title">Bring the Tradition to Your Event</h2>
+      <p class="book-cta-sub">Whether a masjid, a wedding, or a community gathering — we bring devotional nasheeds rooted in the Prophetic tradition.</p>
+      <div class="book-cta-btns">
+        <a href="booking.html" class="btn-primary">Check Availability</a>
+        <a href="contact.html" class="btn-outline">Send an Enquiry</a>
+      </div>
     </div>
   </div>
 </section>
@@ -167,8 +245,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="booking.html">Booking</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="promoters.html">Promoters</a></li>
-        <li><a href="lyrics/mawlid-sept/">Lyrics</a></li>
+        <li><a href="quran.html">Quran</a></li>
       </ul>
     </nav>
 
@@ -217,13 +294,12 @@
 </a>
 
 <script src="script.js"></script>
-<script async src="//www.instagram.com/embed.js"></script>
 <script>
   document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-  // ── Mobile pill: show after hero scrolls out of view ──────────────────
+  // Mobile pill: show after hero scrolls out of view
   (function () {
-    var hero = document.querySelector('.hero-v2');
+    var hero = document.querySelector('.hero-v3');
     var pill = document.getElementById('mobile-pill');
     if (!hero || !pill) return;
     function updatePill() {
@@ -236,7 +312,6 @@
     window.addEventListener('scroll', updatePill, { passive: true });
     updatePill();
   })();
-
 </script>
 </body>
 </html>
