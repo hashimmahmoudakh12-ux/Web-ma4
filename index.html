@@ -20,7 +20,6 @@
   </a>
   <ul class="nav-links" role="list">
     <li><a href="#story">Story</a></li>
-    <li><a href="#watch">Watch</a></li>
     <li><a href="quran.html">Quran</a></li>
   </ul>
   <a href="booking.html" class="nav-book" aria-label="Book Al Maqam Al Mahmoud">Book Us</a>
@@ -32,7 +31,6 @@
 <!-- ── MOBILE MENU ────────────────────────────── -->
 <div class="nav-mobile" role="dialog" aria-label="Mobile navigation">
   <a href="#story">Story</a>
-  <a href="#watch">Watch</a>
   <a href="quran.html">Quran</a>
   <a href="booking.html" class="nav-book">Book Us</a>
 </div>
@@ -101,95 +99,6 @@
         >
       </div>
     </div>
-
-  </div>
-</section>
-
-<!-- ── WATCH & LISTEN ───────────────────────────── -->
-<section id="watch" class="watch-section section-dark" aria-labelledby="watch-heading">
-  <div class="container">
-
-    <div class="watch-header reveal">
-      <span class="section-eyebrow">On Your Screen</span>
-      <h2 class="section-title" id="watch-heading">Watch &amp; Listen</h2>
-      <div class="watch-gold-rule" aria-hidden="true"></div>
-    </div>
-
-    <div class="watch-grid">
-
-      <!--
-        HOW TO ADD A VIDEO LATER — replace the contents of .watch-card-media:
-
-        Option A — local video file:
-          <video src="public/videos/your-reel.mp4" autoplay muted loop playsinline
-                 style="width:100%;height:100%;object-fit:cover;display:block;"></video>
-
-        Option B — Instagram Reel embed:
-          <blockquote class="instagram-media"
-            data-instgrm-permalink="https://www.instagram.com/reel/YOUR_REEL_ID/"
-            data-instgrm-version="14"
-            style="margin:0;width:100%;border-radius:0;"></blockquote>
-          Then add to the bottom of this page:
-          <script async src="//www.instagram.com/embed.js"></script>
-
-        When a real video is in, remove .watch-card-play and .watch-card-soon from that card.
-      -->
-
-      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer"
-         class="watch-card reveal" aria-label="Al Maqam Al Mahmoud on Instagram">
-        <div class="watch-card-media">
-          <!-- swap this img for a <video> or Instagram embed when ready -->
-          <img class="watch-card-img" src="public/images/group-photo.jpeg" alt="" aria-hidden="true" loading="lazy">
-          <div class="watch-card-overlay" aria-hidden="true"></div>
-          <div class="watch-card-play" aria-hidden="true">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
-              <path d="M0 0L20 12L0 24V0Z"/>
-            </svg>
-          </div>
-          <span class="watch-card-soon">Coming soon</span>
-        </div>
-      </a>
-
-      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer"
-         class="watch-card reveal reveal-delay-1" aria-label="Al Maqam Al Mahmoud on Instagram">
-        <div class="watch-card-media">
-          <img class="watch-card-img" src="public/images/madinah-photo.jpeg" alt="" aria-hidden="true" loading="lazy">
-          <div class="watch-card-overlay" aria-hidden="true"></div>
-          <div class="watch-card-play" aria-hidden="true">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
-              <path d="M0 0L20 12L0 24V0Z"/>
-            </svg>
-          </div>
-          <span class="watch-card-soon">Coming soon</span>
-        </div>
-      </a>
-
-      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer"
-         class="watch-card reveal reveal-delay-2" aria-label="Al Maqam Al Mahmoud on Instagram">
-        <div class="watch-card-media">
-          <img class="watch-card-img" src="public/images/group-photo.jpeg" alt="" aria-hidden="true" loading="lazy">
-          <div class="watch-card-overlay" aria-hidden="true"></div>
-          <div class="watch-card-play" aria-hidden="true">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
-              <path d="M0 0L20 12L0 24V0Z"/>
-            </svg>
-          </div>
-          <span class="watch-card-soon">Coming soon</span>
-        </div>
-      </a>
-
-    </div>
-
-    <p class="watch-ig-line reveal">
-      <a href="https://www.instagram.com/almaqamalmahmoud" target="_blank" rel="noopener noreferrer" class="watch-ig-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5"/>
-          <circle cx="12" cy="12" r="4.5"/>
-          <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
-        </svg>
-        @almaqamalmahmoud
-      </a>
-    </p>
 
   </div>
 </section>
@@ -289,7 +198,7 @@
 </footer>
 
 <!-- ── MOBILE FLOATING PILL ────────────────────── -->
-<a href="booking.html" class="mobile-book-pill" id="mobile-pill" aria-label="Book Al Maqam Al Mahmoud" hidden>
+<a href="booking.html" class="mobile-book-pill" id="mobile-pill" aria-label="Book Al Maqam Al Mahmoud">
   Book Us
 </a>
 
@@ -304,9 +213,9 @@
     if (!hero || !pill) return;
     function updatePill() {
       if (hero.getBoundingClientRect().bottom < 0) {
-        pill.removeAttribute('hidden');
+        pill.classList.add('visible');
       } else {
-        pill.setAttribute('hidden', '');
+        pill.classList.remove('visible');
       }
     }
     window.addEventListener('scroll', updatePill, { passive: true });

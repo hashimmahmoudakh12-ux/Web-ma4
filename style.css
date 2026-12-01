@@ -2750,7 +2750,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .mobile-book-pill { background: rgba(7, 31, 23, 0.95); }
 }
 @media (max-width: 960px) {
-  .mobile-book-pill { display: block; }
+  .mobile-book-pill.visible { display: block; }
 }
 
 /* ── FOOTER — new grid + connect column ─────────────────────────────── */
@@ -2944,7 +2944,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5rem;
-  align-items: center;
+  align-items: start;
   position: relative;
   z-index: 1;
 }
@@ -3255,8 +3255,15 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .serve-section {
     padding: 3rem 1.25rem;
   }
+  .serve-div {
+    display: none !important;
+  }
+  .serve-list {
+    column-gap: 1.75rem;
+    row-gap: 0.65rem;
+  }
   .serve-list li {
-    padding: 0 0.9rem;
+    padding: 0;
   }
   .book-cta-section {
     padding: 5rem 1.5rem;
