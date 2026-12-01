@@ -2339,20 +2339,6 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 }
 .contact-info-value a:hover { color: var(--gold-light); }
 
-.contact-booking-shortcut {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(212,175,55,0.15);
-  text-align: center;
-}
-.contact-booking-shortcut p {
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  color: var(--cream-muted);
-  font-style: italic;
-  margin-bottom: 1rem;
-}
-
 .contact-form-wrapper { }
 
 .contact-form {
@@ -2619,102 +2605,6 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .nav-book:active {
   transform: scale(0.96) translateY(1px);
   transition-duration: 0.08s;
-}
-
-/* ── LISTEN SECTION ──────────────────────────────────────────────────── */
-
-.listen-section { overflow: hidden; }
-
-.listen-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-top: 3rem;
-}
-@media (max-width: 960px) {
-  .listen-row {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 1.25rem;
-    padding-bottom: 1.5rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(201,162,39,0.25) transparent;
-  }
-  .listen-row::-webkit-scrollbar { height: 2px; }
-  .listen-row::-webkit-scrollbar-thumb { background: rgba(201,162,39,0.25); border-radius: 1px; }
-}
-
-.listen-card {
-  display: flex;
-  flex-direction: column;
-  scroll-snap-align: start;
-  flex-shrink: 0;
-}
-@media (max-width: 960px) {
-  .listen-card { width: 72vw; max-width: 300px; }
-}
-
-.listen-media {
-  position: relative;
-  aspect-ratio: 9 / 16;
-  background: var(--green-mid);
-  border: 1px solid rgba(201,162,39,0.18);
-  overflow: hidden;
-  margin-bottom: 0.85rem;
-}
-.listen-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.listen-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  color: rgba(201,162,39,0.35);
-  pointer-events: none;
-  user-select: none;
-}
-.listen-placeholder span {
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.listen-unmute {
-  position: absolute;
-  bottom: 0.6rem;
-  right: 0.6rem;
-  background: rgba(0,0,0,0.5);
-  border: 1px solid rgba(201,162,39,0.28);
-  color: var(--cream);
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s;
-  z-index: 2;
-  flex-shrink: 0;
-}
-.listen-unmute:hover { background: rgba(0,0,0,0.72); }
-.listen-label {
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--cream-muted);
-  text-align: center;
 }
 
 /* ── STORY v2 (two-column) ───────────────────────────────────────────── */
