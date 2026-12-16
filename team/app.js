@@ -131,7 +131,11 @@
   function friendlyAuthError(err) {
     var m = (err && (err.message || err.error_description || err.msg)) || String(err || '');
     if (/provider is not enabled|Unsupported provider/i.test(m)) return 'That sign-in option isn\'t switched on yet. Try another option, or ask a manager.';
-    if (/rate limit/i.test(m)) return 'Too many attempts. Please wait a minute and try again.';
+    if (/Invalid login credentials/i.test(m)) return 'Wrong email or password. New here? Tap "Create an account".';
+    if (/already registered|already been registered/i.test(m)) return 'You already have an account. Sign in with your password, or use "Email me a link instead" if you haven\'t set one.';
+    if (/Password should be|weak password/i.test(m)) return 'Please use a password of at least 8 characters.';
+    if (/Email not confirmed/i.test(m)) return 'Please open the confirmation email we sent you first.';
+    if (/rate limit|too many/i.test(m)) return 'Too many email requests right now. Sign in with a password instead, or try the link again in a while.';
     if (/invalid.*email/i.test(m)) return 'That email address doesn\'t look right.';
     if (/Failed to fetch|NetworkError/i.test(m)) return 'Can\'t reach the server. Check your connection and try again.';
     return m || 'Something went wrong. Please try again.';
@@ -156,6 +160,13 @@
       signInEmail: function (email) {
         return sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: redirect } }).then(unwrap);
       },
+      signInPassword: function (email, password) {
+        return sb.auth.signInWithPassword({ email: email, password: password }).then(unwrap);
+      },
+      signUp: function (email, password) {
+        return sb.auth.signUp({ email: email, password: password, options: { emailRedirectTo: redirect } }).then(unwrap);
+      },
+      setPassword: function (password) { return sb.auth.updateUser({ password: password }).then(unwrap); },
       signOut: function () { return sb.auth.signOut(); },
       getProfile: function (user) {
         return sb.from('profiles').select('*').eq('id', user.id).maybeSingle().then(unwrap).then(function (p) {
@@ -252,6 +263,17 @@
         return later();
       },
       signInEmail: function () { return later(); },
+      signInPassword: function () {
+        session = { user: { id: 'me', email: me.email }, access_token: 'demo' };
+        listeners.forEach(function (cb) { cb(session); });
+        return later();
+      },
+      signUp: function () {
+        session = { user: { id: 'me', email: me.email }, access_token: 'demo' };
+        listeners.forEach(function (cb) { cb(session); });
+        return later().then(function () { return { session: session }; });
+      },
+      setPassword: function () { return later(); },
       signOut: function () {
         session = null; me.role = null; me.status = 'pending';
         listeners.forEach(function (cb) { cb(null); });
@@ -361,32 +383,52 @@
   function renderSignIn() {
     var hero = h('div', { class: 'auth-hero' },
       logoTile(),
-      h('h1', { text: S.authStage === 'sent' ? 'Check your email' : 'Team sign in' }),
+      h('h1', { text: (S.authStage === 'sent' || S.authStage === 'confirm') ? 'Check your email' : 'Team sign in' }),
       h('p', { class: 'lead', text: S.authStage === 'sent'
         ? 'We sent a sign-in link to ' + S.authEmail + '. Open it on this device to continue.'
+        : S.authStage === 'confirm'
+        ? 'We sent a confirmation link to ' + S.authEmail + '. Open it once, then sign in with your password.'
         : 'For Al Maqam management and performers only. Clients book on the website without an account.' })
     );
 
     var actions;
-    if (S.authStage === 'sent') {
+    if (S.authStage === 'sent' || S.authStage === 'confirm') {
       actions = h('div', { class: 'auth-actions' },
         h('button', { class: 'btn-auth', type: 'button', onclick: function () { S.authStage = 'buttons'; renderSignIn(); }, text: 'Use a different option' }));
     } else if (S.authStage === 'email') {
+      var signup = S.authMode === 'signup';
       var input = h('input', { type: 'email', autocomplete: 'email', placeholder: 'you@example.com', 'aria-label': 'Email address', value: S.authEmail, required: true });
+      var pw = h('input', { type: 'password', autocomplete: signup ? 'new-password' : 'current-password', placeholder: signup ? 'Choose a password (8+ characters)' : 'Password', 'aria-label': 'Password', minlength: '8', required: true });
       var form = h('form', { class: 'auth-actions', novalidate: true, onsubmit: function (e) {
         e.preventDefault();
         var email = input.value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { S.authError = 'That email address doesn\'t look right.'; S.authEmail = email; return renderSignIn(); }
-        S.busy = true; S.authEmail = email; S.authError = ''; renderSignIn();
-        api.signInEmail(email).then(function () { S.busy = false; S.authStage = 'sent'; renderSignIn(); })
-          .catch(function (err) { S.busy = false; S.authError = friendlyAuthError(err); renderSignIn(); });
+        S.authEmail = email;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { S.authError = 'That email address doesn\'t look right.'; return renderSignIn(); }
+        if (pw.value.length < 8) { S.authError = signup ? 'Please use a password of at least 8 characters.' : 'Please enter your password.'; return renderSignIn(); }
+        S.busy = true; S.authError = ''; renderSignIn();
+        var call = signup ? api.signUp(email, pw.value) : api.signInPassword(email, pw.value);
+        call.then(function (data) {
+          S.busy = false;
+          if (signup && data && !data.session) { S.authStage = 'confirm'; renderSignIn(); }
+          else route();
+        }).catch(function (err) { S.busy = false; S.authError = friendlyAuthError(err); renderSignIn(); });
       } },
         input,
+        pw,
         S.authError ? h('p', { class: 'error-text', role: 'alert', text: S.authError }) : null,
-        h('button', { class: 'btn-gold', type: 'submit', disabled: S.busy, text: S.busy ? 'Sending…' : 'Email me a sign-in link' }),
+        h('button', { class: 'btn-gold', type: 'submit', disabled: S.busy, text: S.busy ? 'One moment…' : (signup ? 'Create account' : 'Sign in') }),
+        h('button', { class: 'btn-text', type: 'button', style: 'align-self:center', onclick: function () { S.authMode = signup ? 'signin' : 'signup'; S.authError = ''; S.authEmail = input.value.trim(); renderSignIn(); },
+          text: signup ? 'Already have an account? Sign in' : 'New here? Create an account' }),
+        h('button', { class: 'btn-text', type: 'button', style: 'align-self:center', disabled: S.busy, onclick: function () {
+          var email = input.value.trim(); S.authEmail = email;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { S.authError = 'Type your email first, then tap this again.'; return renderSignIn(); }
+          S.busy = true; S.authError = ''; renderSignIn();
+          api.signInEmail(email).then(function () { S.busy = false; S.authStage = 'sent'; renderSignIn(); })
+            .catch(function (err) { S.busy = false; S.authError = friendlyAuthError(err); renderSignIn(); });
+        }, text: 'Email me a link instead' }),
         h('button', { class: 'btn-text', type: 'button', style: 'align-self:center', onclick: function () { S.authStage = 'buttons'; S.authError = ''; renderSignIn(); } }, icon('back'), 'Back'));
       actions = form;
-      setTimeout(function () { input.focus(); }, 0);
+      setTimeout(function () { (input.value ? pw : input).focus(); }, 0);
     } else {
       function oauth(provider) {
         return function () {
@@ -570,10 +612,26 @@
             h('span', { class: 'profile-hint', text: 'Optional. Square photos look best.' })),
           fileInput),
         form,
+        passwordCard(),
         h('div', { class: 'profile-card rows-card' },
           h('div', { class: 'prow' }, h('span', { text: 'Email' }), h('span', { text: p.email || (S.session && S.session.user && S.session.user.email) || '' })),
           h('div', { class: 'prow' }, h('span', { text: 'Role' }), h('span', { text: roleText }))),
         h('button', { class: 'btn quiet signout-wide', type: 'button', onclick: signOut, text: 'Sign out' }))));
+  }
+
+  function passwordCard() {
+    var pw = h('input', { id: 'profile-password', class: 'profile-input', type: 'password', autocomplete: 'new-password', minlength: '8', placeholder: '8+ characters' });
+    return h('form', { class: 'profile-card', novalidate: true, onsubmit: function (e) {
+      e.preventDefault();
+      if (pw.value.length < 8) { toast('Please use a password of at least 8 characters.', true); pw.focus(); return; }
+      var btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
+      api.setPassword(pw.value).then(function () { pw.value = ''; btn.disabled = false; toast('Password saved. You can now sign in with it.'); })
+        .catch(function (err) { btn.disabled = false; toast(friendlyAuthError(err), true); });
+    } },
+      h('label', { class: 'profile-label', for: 'profile-password', text: 'Password' }),
+      pw,
+      h('p', { class: 'profile-hint', text: 'Set a password so you can sign in without waiting for an email.' }),
+      h('button', { class: 'btn primary', type: 'submit', text: 'Save password' }));
   }
 
   /* ── Management ──────────────────────────────────────────── */

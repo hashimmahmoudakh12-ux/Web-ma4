@@ -95,7 +95,7 @@ a:hover { color: var(--emerald); }
 .btn-gold:disabled { opacity: 0.55; cursor: default; }
 .btn-text { background: none; border: 0; color: var(--gold-light); min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; gap: 4px; }
 .btn-pill-outline { min-height: 44px; border-radius: 980px; background: transparent; border: 1px solid rgba(232,200,74,0.6); color: var(--gold-light); padding: 0 22px; }
-.auth input[type="email"] {
+.auth input[type="email"], .auth input[type="password"] {
   width: 100%; min-height: 52px; border-radius: 14px; border: 1px solid rgba(248,243,231,0.22);
   background: rgba(248,243,231,0.06); color: var(--cream); padding: 0 16px; font-size: 16px;
 }
