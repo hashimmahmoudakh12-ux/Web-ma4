@@ -164,7 +164,16 @@
         return sb.auth.signInWithPassword({ email: email, password: password }).then(unwrap);
       },
       signUp: function (email, password) {
-        return sb.auth.signUp({ email: email, password: password, options: { emailRedirectTo: redirect } }).then(unwrap);
+        return fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password })
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok || !body.ok) throw new Error(body.error || 'Could not create your account. Please try again.');
+            return sb.auth.signInWithPassword({ email: email, password: password }).then(unwrap);
+          });
+        });
       },
       setPassword: function (password) { return sb.auth.updateUser({ password: password }).then(unwrap); },
       signOut: function () { return sb.auth.signOut(); },
