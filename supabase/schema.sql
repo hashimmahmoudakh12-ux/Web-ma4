@@ -402,3 +402,10 @@ create policy "avatars: read own" on storage.objects
 --    Everyone after you is approved from the dashboard.
 --
 -- update public.profiles set role = 'management', status = 'approved' where email = 'YOUR EMAIL';
+
+-- Internal helpers: not callable by signed-out visitors; the sign-up trigger is never callable directly.
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.is_manager() from public, anon;
+revoke execute on function public.is_approved() from public, anon;
+grant execute on function public.is_manager() to authenticated;
+grant execute on function public.is_approved() to authenticated;
