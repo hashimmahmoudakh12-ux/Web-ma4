@@ -250,6 +250,10 @@
 
   function mount(node) {
     app.replaceChildren(node);
+    var dark = node.classList.contains('auth') || node.classList.contains('dark');
+    document.documentElement.classList.toggle('is-dark', dark);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', dark ? '#071F17' : '#F5F1E6');
     if (api.demo) app.appendChild(h('div', { class: 'demo-badge', text: 'Demo data' }));
   }
   function loading(dark) {

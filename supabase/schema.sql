@@ -279,6 +279,14 @@ grant execute on function public.manager_bookings() to authenticated;
 grant execute on function public.is_manager() to authenticated;
 grant execute on function public.is_approved() to authenticated;
 
+-- Table permissions (RLS above still limits which rows are visible)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, update on public.profiles to authenticated;
+grant select, update on public.bookings to authenticated;
+grant select on public.booking_responses to authenticated;
+grant all on public.profiles, public.bookings, public.booking_responses to service_role;
+grant usage, select on sequence public.booking_ref_seq to service_role;
+
 do $$
 begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then

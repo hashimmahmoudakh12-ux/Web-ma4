@@ -26,6 +26,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html.is-dark, html.is-dark body { background: var(--emerald-deep); }
 body {
   background: var(--ground);
   color: var(--ink);
