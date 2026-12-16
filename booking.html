@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Book Al Maqam Al Mahmoud for your event — check availability and reserve your date.">
+  <meta name="description" content="Book Al Maqam Al Mahmoud for your event. Send a request in a minute, no account needed.">
   <title>Book Us | Al Maqam Al Mahmoud</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="booking.css">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/public/images/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -33,18 +34,81 @@
   <a href="booking.html" class="nav-book">Book Us</a>
 </div>
 
-<!-- ── PAGE HERO ──────────────────────────────── -->
-<header class="booking-hero" aria-label="Booking page header">
-  <div class="geo-pattern" aria-hidden="true"></div>
-  <div class="container" style="position:relative;z-index:1;text-align:center;">
-    <span class="page-hero-arabic reveal" lang="ar" style="margin-bottom:1.5rem;display:block;">احجز معنا</span>
-    <h1 class="section-title reveal reveal-delay-1" style="font-size:clamp(2.4rem,5vw,4rem);margin-bottom:2rem;">Book Al Maqam Al Mahmoud</h1>
-    <div class="reveal reveal-delay-2">
-      <a href="mailto:Almaqamalmahmoud1@gmail.com" class="btn-primary" style="display:inline-block;padding:1rem 3rem;">Email Us to Book</a>
-      <p style="font-family:var(--font-ui);font-size:0.78rem;letter-spacing:0.06em;color:var(--cream-muted);margin-top:1.5rem;opacity:0.7;">Almaqamalmahmoud1@gmail.com</p>
+<!-- ── BOOKING FORM ───────────────────────────── -->
+<main class="bk2" id="main">
+  <div class="bk2-wrap">
+
+    <div class="bk2-intro">
+      <span class="bk2-ar" lang="ar">احجز معنا</span>
+      <h1 class="bk2-title">Book us for your event.</h1>
+      <p class="bk2-sub">Takes about a minute. We reply within 48 hours, in sha Allah.</p>
     </div>
+
+    <form id="bk2-form" class="bk2-form" novalidate>
+
+      <section class="bk2-group" aria-labelledby="bk2-g-event">
+        <h2 class="bk2-label" id="bk2-g-event">Event</h2>
+        <div class="bk2-card">
+          <fieldset class="bk2-block">
+            <legend class="bk2-q">What kind of gathering?</legend>
+            <div class="bk2-chips">
+              <label class="bk2-chip"><input type="radio" name="event_type" value="Mawlid" checked><span>Mawlid</span></label>
+              <label class="bk2-chip"><input type="radio" name="event_type" value="Masjid event"><span>Masjid event</span></label>
+              <label class="bk2-chip"><input type="radio" name="event_type" value="Fundraiser"><span>Fundraiser</span></label>
+              <label class="bk2-chip"><input type="radio" name="event_type" value="Eid"><span>Eid</span></label>
+              <label class="bk2-chip"><input type="radio" name="event_type" value="Community program"><span>Community program</span></label>
+              <label class="bk2-chip"><input type="radio" name="event_type" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+          <label class="bk2-row"><span>Date</span><input type="date" name="event_date" id="bk2-date" required></label>
+          <label class="bk2-row"><span>Start time</span><input type="time" name="start_time" value="19:00"></label>
+          <fieldset class="bk2-row bk2-row--wrap">
+            <legend class="bk2-legend-inline">Guests</legend>
+            <div class="bk2-seg">
+              <label><input type="radio" name="guests" value="Under 50"><span>&lt;50</span></label>
+              <label><input type="radio" name="guests" value="50–150"><span>50–150</span></label>
+              <label><input type="radio" name="guests" value="150–400" checked><span>150–400</span></label>
+              <label><input type="radio" name="guests" value="400+"><span>400+</span></label>
+            </div>
+          </fieldset>
+          <label class="bk2-stack"><span>Venue</span><input type="text" name="venue" maxlength="200" placeholder="Name and address" autocomplete="street-address"></label>
+        </div>
+      </section>
+
+      <section class="bk2-group" aria-labelledby="bk2-g-you">
+        <h2 class="bk2-label" id="bk2-g-you">Your details</h2>
+        <div class="bk2-card">
+          <label class="bk2-row"><span>Name</span><input type="text" name="name" required maxlength="120" autocomplete="name" placeholder="Required"></label>
+          <label class="bk2-row"><span>Email</span><input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="Required"></label>
+          <label class="bk2-row"><span>Phone</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" placeholder="Optional"></label>
+        </div>
+        <p class="bk2-hint">No account needed. We only use these to reply to you.</p>
+      </section>
+
+      <section class="bk2-group" aria-labelledby="bk2-g-notes">
+        <h2 class="bk2-label" id="bk2-g-notes">Notes</h2>
+        <div class="bk2-card">
+          <label class="bk2-stack"><span class="bk2-sr">Notes</span><textarea name="notes" rows="3" maxlength="2000" placeholder="Programme, nasheed requests, anything else (optional)"></textarea></label>
+        </div>
+      </section>
+
+      <div class="bk2-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <p class="bk2-error" id="bk2-error" role="alert" hidden></p>
+      <button type="submit" class="bk2-submit" id="bk2-submit">Send Request</button>
+      <p class="bk2-hint bk2-hint--center">Nothing is confirmed until we reply. No payment is taken here.<br>Prefer email? <a href="mailto:Almaqamalmahmoud1@gmail.com">Almaqamalmahmoud1@gmail.com</a></p>
+    </form>
+
+    <div class="bk2-done" id="bk2-done" hidden tabindex="-1">
+      <span class="bk2-tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bk2-ar" lang="ar">بارك الله فيكم</span>
+      <h2 class="bk2-title bk2-title--sm">Request sent.</h2>
+      <p class="bk2-sub">We have emailed you a copy<span id="bk2-ref-wrap"> (ref <strong id="bk2-ref"></strong>)</span>. We will be in touch within 48 hours, in sha Allah.</p>
+      <a class="bk2-again" href="index.html">Back to home</a>
+    </div>
+
   </div>
-</header>
+</main>
 
 <!-- ── FOOTER ──────────────────────────────────── -->
 <footer class="footer" role="contentinfo">
@@ -93,6 +157,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="booking.js"></script>
 <script>
   document.getElementById('footer-year').textContent = new Date().getFullYear();
 </script>
