@@ -81,9 +81,41 @@
     return { new: 'New', confirmed: 'Confirmed', completed: 'Completed', declined: 'Declined' }[status] || status;
   }
   function initial(name) { return (String(name || '?').trim()[0] || '?').toUpperCase(); }
+  function hasName(p) { return !!(p && p.full_name && String(p.full_name).trim()); }
   function displayName(p) {
     if (!p) return '';
-    return p.full_name || (p.email ? p.email.split('@')[0] : 'Team member');
+    if (hasName(p)) return String(p.full_name).trim();
+    if (p.name) return p.name;
+    return p.email ? p.email.split('@')[0] : 'Team member';
+  }
+  function firstName(p) { return displayName(p).split(/\s+/)[0]; }
+  function safePhoto(url) { return typeof url === 'string' && /^(https:|blob:)/.test(url) ? url : null; }
+
+  // Photo if there is one, else the first letter of their name.
+  function avatarEl(p, cls) {
+    var el = h('span', { class: (cls || 'avatar') + (p && safePhoto(p.avatar_url) ? ' has-photo' : ''), 'aria-hidden': 'true' });
+    var photo = p && safePhoto(p.avatar_url);
+    if (photo) el.appendChild(h('img', { src: photo, alt: '' }));
+    else el.textContent = initial(displayName(p));
+    return el;
+  }
+
+  // Centre-crop to a square, resize to 512px, JPEG.
+  function processPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(img.naturalWidth, img.naturalHeight);
+        var c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('Could not read that photo. Try a JPG or PNG.')); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Could not read that photo. Try a JPG or PNG.')); };
+      img.src = url;
+    });
   }
 
   var toastTimer;
@@ -131,6 +163,20 @@
         });
       },
       requestRole: function (role) { return sb.rpc('request_role', { requested: role }).then(unwrap); },
+      completeOnboarding: function (name, role) { return sb.rpc('complete_onboarding', { p_name: name, p_role: role }).then(unwrap); },
+      updateMyProfile: function (name, avatarUrl) { return sb.rpc('update_my_profile', { p_name: name, p_avatar_url: avatarUrl || null }).then(unwrap); },
+      uploadAvatar: function (uid, blob) {
+        var path = uid + '/avatar-' + Date.now() + '.jpg';
+        var bucket = sb.storage.from('avatars');
+        return bucket.upload(path, blob, { contentType: 'image/jpeg', upsert: true }).then(unwrap).then(function () {
+          return bucket.getPublicUrl(path).data.publicUrl;
+        });
+      },
+      removeAvatarFile: function (url) {
+        var m = typeof url === 'string' && url.match(/\/storage\/v1\/object\/public\/avatars\/(.+)$/);
+        if (!m) return Promise.resolve();
+        return sb.storage.from('avatars').remove([decodeURIComponent(m[1].split('?')[0])]).catch(function () {});
+      },
       managerBookings: function () { return sb.rpc('manager_bookings').then(unwrap).then(function (rows) { return rows || []; }); },
       saveNote: function (id, note) { return sb.from('bookings').update({ internal_note: note }).eq('id', id).then(unwrap); },
       setStatus: function (id, status) {
@@ -162,32 +208,33 @@
       var d = today(); d.setDate(d.getDate() + offset);
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
-    var me = { id: 'me', email: 'you@example.com', full_name: 'You', role: null, status: 'pending' };
+    var me = { id: 'me', email: 'you@example.com', full_name: null, avatar_url: null, role: null, status: 'pending' };
     var startProfile = {
       signin: null,
       role: { role: null, status: 'pending' },
-      pending: { role: 'performer', status: 'pending' },
-      rejected: { role: 'performer', status: 'rejected' },
-      management: { role: 'management', status: 'approved', full_name: 'Manager' },
-      performer: { role: 'performer', status: 'approved', full_name: 'Talha', id: 'p-talha' }
+      name: { role: 'management', status: 'pending', full_name: null },
+      pending: { role: 'performer', status: 'pending', full_name: 'Yahya Rashid' },
+      rejected: { role: 'performer', status: 'rejected', full_name: 'Yahya Rashid' },
+      management: { role: 'management', status: 'approved', full_name: 'Ibrahim Hassan', email: 'ibrahim@example.com' },
+      performer: { role: 'performer', status: 'approved', full_name: 'Talha Ames', email: 'talha@example.com', id: 'p-talha' }
     }[start];
     var session = startProfile ? { user: { id: 'me', email: me.email }, access_token: 'demo' } : null;
     if (startProfile) Object.assign(me, startProfile);
 
     var bookings = [
-      { id: 'b1', ref: 'AMM-1014', created_at: iso(-1), event_type: 'Mawlid', event_date: iso(12), start_time: '19:00', guests: '150–400', venue: 'Community hall, London E7', client_name: 'Yusuf Rahman', client_email: 'yusuf.r@example.com', client_phone: '07700 900123', notes: 'Mawlid after Maghrib. Would love Tala\'al Badru to open.', status: 'new', internal_note: '', responses: [{ name: 'Talha', answer: 'available' }, { name: 'Luke', answer: 'available' }, { name: 'Bilal', answer: null }] },
-      { id: 'b2', ref: 'AMM-1011', created_at: iso(-6), event_type: 'Masjid event', event_date: iso(4), start_time: '18:30', guests: '400+', venue: 'Al-Noor Masjid, Leicester', client_name: 'Br. Ismail Patel', client_email: 'ismail@example.com', client_phone: '', notes: '', status: 'confirmed', internal_note: 'Arrive 6:00 pm. White thobes.', responses: [{ name: 'Talha', answer: 'available' }, { name: 'Luke', answer: 'available' }, { name: 'Bilal', answer: 'available' }] },
-      { id: 'b3', ref: 'AMM-1009', created_at: iso(-8), event_type: 'Fundraiser', event_date: iso(20), start_time: '14:00', guests: '150–400', venue: 'Charity gala, Birmingham', client_name: 'Aisha Khan', client_email: 'aisha.k@example.com', client_phone: '07700 900456', notes: 'Two short sets, before and after the appeal.', status: 'new', internal_note: '', responses: [{ name: 'Talha', answer: null }, { name: 'Luke', answer: 'unavailable' }, { name: 'Bilal', answer: 'available' }] },
+      { id: 'b1', ref: 'AMM-1014', created_at: iso(-1), event_type: 'Mawlid', event_date: iso(12), start_time: '19:00', guests: '150–400', venue: 'Community hall, London E7', client_name: 'Yusuf Rahman', client_email: 'yusuf.r@example.com', client_phone: '07700 900123', notes: 'Mawlid after Maghrib. Would love Tala\'al Badru to open.', status: 'new', internal_note: '', responses: [{ name: 'Talha Ames', answer: 'available' }, { name: 'Luke Bennett', answer: 'available' }, { name: 'Bilal Qureshi', answer: null }] },
+      { id: 'b2', ref: 'AMM-1011', created_at: iso(-6), event_type: 'Masjid event', event_date: iso(4), start_time: '18:30', guests: '400+', venue: 'Al-Noor Masjid, Leicester', client_name: 'Br. Ismail Patel', client_email: 'ismail@example.com', client_phone: '', notes: '', status: 'confirmed', internal_note: 'Arrive 6:00 pm. White thobes.', responses: [{ name: 'Talha Ames', answer: 'available' }, { name: 'Luke Bennett', answer: 'available' }, { name: 'Bilal Qureshi', answer: 'available' }] },
+      { id: 'b3', ref: 'AMM-1009', created_at: iso(-8), event_type: 'Fundraiser', event_date: iso(20), start_time: '14:00', guests: '150–400', venue: 'Charity gala, Birmingham', client_name: 'Aisha Khan', client_email: 'aisha.k@example.com', client_phone: '07700 900456', notes: 'Two short sets, before and after the appeal.', status: 'new', internal_note: '', responses: [{ name: 'Talha Ames', answer: null }, { name: 'Luke Bennett', answer: 'unavailable' }, { name: 'Bilal Qureshi', answer: 'available' }] },
       { id: 'b4', ref: 'AMM-1006', created_at: iso(-10), event_type: 'Community program', event_date: iso(33), start_time: '20:00', guests: '50–150', venue: 'Grand hall, Luton', client_name: 'Omar Siddiqui', client_email: 'omar.s@example.com', client_phone: '', notes: '', status: 'new', internal_note: '', responses: [] },
-      { id: 'b5', ref: 'AMM-0998', created_at: iso(-30), event_type: 'Masjid event', event_date: iso(-9), start_time: '19:00', guests: '150–400', venue: 'Masjid Ibrahim, Bradford', client_name: 'Imam Abdullah', client_email: 'office@example.org', client_phone: '', notes: '', status: 'completed', internal_note: '', responses: [{ name: 'Talha', answer: 'available' }, { name: 'Luke', answer: 'available' }] },
+      { id: 'b5', ref: 'AMM-0998', created_at: iso(-30), event_type: 'Masjid event', event_date: iso(-9), start_time: '19:00', guests: '150–400', venue: 'Masjid Ibrahim, Bradford', client_name: 'Imam Abdullah', client_email: 'office@example.org', client_phone: '', notes: '', status: 'completed', internal_note: '', responses: [{ name: 'Talha Ames', answer: 'available' }, { name: 'Luke Bennett', answer: 'available' }] },
       { id: 'b6', ref: 'AMM-0995', created_at: iso(-34), event_type: 'Eid', event_date: iso(-15), start_time: '13:00', guests: 'Under 50', venue: 'Community centre, Croydon', client_name: 'Fatima Ali', client_email: 'fatima@example.com', client_phone: '', notes: '', status: 'declined', internal_note: 'Clashed with Leicester.', responses: [] }
     ];
     var profiles = [
-      { id: 'me', email: 'manager@example.com', full_name: 'Manager', role: 'management', status: 'approved', created_at: iso(-90) },
-      { id: 'p-talha', email: 'talha@example.com', full_name: 'Talha', role: 'performer', status: 'approved', created_at: iso(-80) },
-      { id: 'p-luke', email: 'luke@example.com', full_name: 'Luke', role: 'performer', status: 'approved', created_at: iso(-80) },
-      { id: 'p-bilal', email: 'bilal@example.com', full_name: 'Bilal', role: 'performer', status: 'approved', created_at: iso(-60) },
-      { id: 'p-new1', email: 'yahya.newmember@example.com', full_name: 'Yahya', role: 'performer', status: 'pending', created_at: iso(-1) },
+      { id: 'me', email: 'ibrahim@example.com', full_name: 'Ibrahim Hassan', role: 'management', status: 'approved', created_at: iso(-90) },
+      { id: 'p-talha', email: 'talha@example.com', full_name: 'Talha Ames', role: 'performer', status: 'approved', created_at: iso(-80) },
+      { id: 'p-luke', email: 'luke@example.com', full_name: 'Luke Bennett', role: 'performer', status: 'approved', created_at: iso(-80) },
+      { id: 'p-bilal', email: 'bilal@example.com', full_name: 'Bilal Qureshi', role: 'performer', status: 'approved', created_at: iso(-60) },
+      { id: 'p-new1', email: 'yahya.newmember@example.com', full_name: 'Yahya Rashid', role: 'performer', status: 'pending', created_at: iso(-1) },
       { id: 'p-new2', email: 'events.helper@example.com', full_name: null, role: 'management', status: 'pending', created_at: iso(0) }
     ];
     var answers = { b1: 'available', b2: 'available', b3: null, b4: null };
@@ -212,6 +259,14 @@
       },
       getProfile: function () { return later(clone(me)); },
       requestRole: function (role) { me.role = role; me.status = 'pending'; return later(); },
+      completeOnboarding: function (name, role) { me.full_name = name; if (me.status === 'pending') me.role = role; return later(); },
+      updateMyProfile: function (name, avatarUrl) {
+        me.full_name = name; me.avatar_url = avatarUrl || null;
+        profiles.forEach(function (p) { if (p.id === 'me') { p.full_name = me.full_name; p.avatar_url = me.avatar_url; } });
+        return later();
+      },
+      uploadAvatar: function (_uid, blob) { return later(URL.createObjectURL(blob)); },
+      removeAvatarFile: function (url) { if (typeof url === 'string' && url.indexOf('blob:') === 0) URL.revokeObjectURL(url); return later(); },
       managerBookings: function () { return later(clone(bookings)); },
       saveNote: function (id, note) { bookings.forEach(function (b) { if (b.id === id) b.internal_note = note; }); return later(); },
       setStatus: function (id, status) {
@@ -243,7 +298,7 @@
   var S = {
     session: null, profile: null,
     authStage: 'buttons', authEmail: '', authError: '', busy: false,
-    pickedRole: 'performer',
+    pickedRole: 'performer', nameDraft: null, nameError: '', view: null, photoBusy: false,
     tab: 'bookings', bookings: [], loaded: false, filter: 'all', search: '', selectedId: null, sheetOpen: false,
     noteDraft: {}, profiles: [], events: []
   };
@@ -264,8 +319,11 @@
     if (!S.session) return renderSignIn();
     var p = S.profile;
     if (!p) return loading(true);
+    if (p.status === 'pending' && !p.role) return renderRole();
+    if (!hasName(p)) return renderNameGate();
+    if (S.view === 'profile') return renderProfile();
     if (p.status === 'rejected') return renderStatus('rejected');
-    if (p.status !== 'approved') return p.role ? renderStatus('pending') : renderRole();
+    if (p.status !== 'approved') return renderStatus('pending');
     if (p.role === 'management') return renderManager();
     if (p.role === 'performer') return renderPerformer();
     return renderStatus('pending');
@@ -289,6 +347,7 @@
   function signOut() {
     api.signOut().then(function () {
       S.session = null; S.profile = null; S.bookings = []; S.events = []; S.selectedId = null; S.authStage = 'buttons';
+      S.view = null; S.nameDraft = null; S.nameError = '';
       route();
     });
   }
@@ -345,6 +404,23 @@
     mount(authShell([hero, actions]));
   }
 
+  function nameField(id) {
+    var value = S.nameDraft !== null ? S.nameDraft : (S.profile && S.profile.full_name) || '';
+    return h('div', { class: 'name-field' },
+      h('label', { for: id, text: 'Your name' }),
+      h('input', { id: id, type: 'text', autocomplete: 'name', maxlength: '80', placeholder: 'First and last name', value: value,
+        required: true, 'aria-invalid': S.nameError ? 'true' : null, 'aria-describedby': S.nameError ? id + '-err' : null,
+        oninput: function (e) { S.nameDraft = e.target.value; } }),
+      S.nameError ? h('p', { class: 'error-text', id: id + '-err', role: 'alert', text: S.nameError }) : null);
+  }
+  function readName() {
+    var v = (S.nameDraft !== null ? S.nameDraft : (S.profile && S.profile.full_name) || '').trim();
+    if (!v) { S.nameError = 'Please enter your name so the team knows who you are.'; return null; }
+    if (v.length > 80) { S.nameError = 'Please keep your name under 80 characters.'; return null; }
+    S.nameError = '';
+    return v;
+  }
+
   function renderRole() {
     var roles = [
       { key: 'performer', title: 'Performer', desc: 'See your upcoming events and say if you can make each one.', ic: 'music' },
@@ -358,18 +434,45 @@
     }));
     mount(authShell([
       h('div', { class: 'role-head' },
-        h('h1', { text: 'What\'s your role?' }),
-        h('p', { class: 'lead', style: 'max-width:none', text: 'This sets what you see. Only a manager can change it later.' })),
-      list,
+        h('h1', { text: 'Welcome to the team' }),
+        h('p', { class: 'lead', style: 'max-width:none', text: 'Tell us your name and what you do. Only a manager can change your role later.' })),
+      nameField('onb-name'),
+      h('div', { class: 'role-block' }, h('h2', { class: 'field-title', text: 'What\'s your role?' }), list),
       h('div', { style: 'flex:1' }),
       h('div', { class: 'auth-actions' },
         h('button', { class: 'btn-gold', type: 'button', disabled: S.busy, text: S.busy ? 'Saving…' : 'Continue', onclick: function () {
+          var name = readName();
+          if (!name) { renderRole(); var el = document.getElementById('onb-name'); if (el) el.focus(); return; }
           S.busy = true; renderRole();
-          api.requestRole(S.pickedRole).then(function () {
-            S.busy = false; S.profile.role = S.pickedRole; S.profile.status = 'pending'; route();
+          api.completeOnboarding(name, S.pickedRole).then(function () {
+            S.busy = false; S.nameDraft = null;
+            S.profile.full_name = name; S.profile.role = S.pickedRole; S.profile.status = S.profile.status || 'pending';
+            route();
           }).catch(function (err) { S.busy = false; toast(friendlyAuthError(err), true); renderRole(); });
         } }),
         h('button', { class: 'btn-text', type: 'button', style: 'align-self:center', onclick: signOut, text: 'Sign out' }))
+    ]));
+  }
+
+  function renderNameGate() {
+    var form = h('form', { class: 'auth-actions', novalidate: true, onsubmit: function (e) {
+      e.preventDefault();
+      var name = readName();
+      if (!name) { renderNameGate(); var el = document.getElementById('gate-name'); if (el) el.focus(); return; }
+      S.busy = true; renderNameGate();
+      api.updateMyProfile(name, S.profile.avatar_url || null).then(function () {
+        S.busy = false; S.nameDraft = null; S.profile.full_name = name;
+        loadProfile();
+      }).catch(function (err) { S.busy = false; toast(friendlyAuthError(err), true); renderNameGate(); });
+    } },
+      nameField('gate-name'),
+      h('button', { class: 'btn-gold', type: 'submit', disabled: S.busy, text: S.busy ? 'Saving…' : 'Save' }),
+      h('button', { class: 'btn-text', type: 'button', style: 'align-self:center', onclick: signOut, text: 'Sign out' }));
+    mount(authShell([
+      h('div', { class: 'auth-hero' },
+        h('h1', { text: 'What\'s your name?' }),
+        h('p', { class: 'lead', text: 'So the team knows who\'s who. This shows instead of your email.' })),
+      form
     ]));
   }
 
@@ -381,12 +484,96 @@
         h('span', { class: 'status-icon' }, icon(pending ? 'clock' : 'blocked')),
         h('h1', { text: pending ? 'Waiting for approval' : 'Access not approved' }),
         pending
-          ? h('p', { class: 'lead' }, 'You asked to join as ', h('strong', { style: 'color:#F0D98A', text: roleName }), '. A manager will approve you. Check back soon.')
+          ? h('p', { class: 'lead' }, firstName(S.profile) + ', you asked to join as ', h('strong', { style: 'color:#F0D98A', text: roleName }), '. A manager will approve you. Check back soon.')
           : h('p', { class: 'lead', text: 'A manager didn\'t approve this account. If that\'s a mistake, contact the team.' })),
       h('div', { class: 'auth-actions', style: 'align-items:center' },
         pending ? h('button', { class: 'btn-pill-outline', type: 'button', onclick: loadProfile, text: 'Check again' }) : null,
+        h('button', { class: 'btn-text', type: 'button', onclick: openProfile, text: 'Edit my name' }),
         h('button', { class: 'btn-text', type: 'button', onclick: signOut, text: 'Sign out' }))
     ]));
+  }
+
+  /* ── My profile ──────────────────────────────────────────── */
+
+  function openProfile() { S.view = 'profile'; S.nameDraft = null; S.nameError = ''; route(); window.scrollTo(0, 0); }
+  function closeProfile() { S.view = null; S.nameDraft = null; S.nameError = ''; route(); }
+
+  function syncMine() {
+    S.profiles.forEach(function (x) { if (x.id === S.profile.id) { x.full_name = S.profile.full_name; x.avatar_url = S.profile.avatar_url; } });
+  }
+
+  function renderProfile() {
+    var p = S.profile;
+    var photo = safePhoto(p.avatar_url);
+    var fileInput = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/heic,image/heif', class: 'visually-hidden', tabindex: '-1', 'aria-hidden': 'true',
+      onchange: function (e) {
+        var file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        if (file.size > 25 * 1024 * 1024) { toast('That photo is too large. Try a smaller one.', true); return; }
+        var old = p.avatar_url;
+        S.photoBusy = true; renderProfile();
+        processPhoto(file).then(function (blob) {
+          return api.uploadAvatar(p.id, blob);
+        }).then(function (url) {
+          return api.updateMyProfile(displayName(p), url).then(function () { return url; });
+        }).then(function (url) {
+          p.avatar_url = url; syncMine();
+          if (old && old !== url) api.removeAvatarFile(old);
+          S.photoBusy = false; renderProfile(); toast('Photo updated.');
+        }).catch(function (err) { S.photoBusy = false; renderProfile(); toast(friendlyAuthError(err), true); });
+      } });
+
+    function removePhoto() {
+      if (!window.confirm('Remove your photo?')) return;
+      var old = p.avatar_url;
+      S.photoBusy = true; renderProfile();
+      api.updateMyProfile(displayName(p), null).then(function () {
+        p.avatar_url = null; syncMine(); api.removeAvatarFile(old);
+        S.photoBusy = false; renderProfile(); toast('Photo removed.');
+      }).catch(function (err) { S.photoBusy = false; renderProfile(); toast(friendlyAuthError(err), true); });
+    }
+
+    var form = h('form', { class: 'profile-card', novalidate: true, onsubmit: function (e) {
+      e.preventDefault();
+      var name = readName();
+      if (!name) { renderProfile(); var el = document.getElementById('profile-name'); if (el) el.focus(); return; }
+      var btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
+      api.updateMyProfile(name, p.avatar_url || null).then(function () {
+        p.full_name = name; S.nameDraft = null; syncMine(); renderProfile(); toast('Name saved.');
+      }).catch(function (err) { btn.disabled = false; toast(friendlyAuthError(err), true); });
+    } },
+      h('label', { class: 'profile-label', for: 'profile-name', text: 'Name' }),
+      h('input', { id: 'profile-name', class: 'profile-input', type: 'text', autocomplete: 'name', maxlength: '80', required: true,
+        value: S.nameDraft !== null ? S.nameDraft : (p.full_name || ''), 'aria-invalid': S.nameError ? 'true' : null,
+        oninput: function (e) { S.nameDraft = e.target.value; } }),
+      S.nameError ? h('p', { class: 'profile-error', role: 'alert', text: S.nameError }) : null,
+      h('p', { class: 'profile-hint', text: 'This is how the team sees you, instead of your email.' }),
+      h('button', { class: 'btn primary', type: 'submit', text: 'Save name' }));
+
+    var roleText = p.role === 'management' ? 'Management' : p.role === 'performer' ? 'Performer' : 'Not chosen yet';
+    if (p.status === 'pending') roleText += ' (waiting for approval)';
+    if (p.status === 'rejected') roleText += ' (not approved)';
+
+    mount(h('div', { class: 'profile-page' },
+      h('div', { class: 'profile-inner' },
+        h('button', { class: 'btn-text profile-back', type: 'button', onclick: closeProfile }, icon('back'), p.status === 'approved' ? (p.role === 'management' ? 'Bookings' : 'My bookings') : 'Back'),
+        h('h1', { text: 'My profile' }),
+        h('div', { class: 'profile-card photo-card' },
+          avatarEl(p, 'avatar avatar-xl'),
+          h('div', { class: 'photo-actions' },
+            h('b', { class: 'profile-name', text: displayName(p) }),
+            h('div', { class: 'photo-buttons' },
+              h('button', { class: 'btn quiet', type: 'button', disabled: S.photoBusy, onclick: function () { fileInput.click(); },
+                text: S.photoBusy ? 'Saving…' : (photo ? 'Change photo' : 'Add photo') }),
+              photo ? h('button', { class: 'btn-link danger', type: 'button', disabled: S.photoBusy, onclick: removePhoto, text: 'Remove photo' }) : null),
+            h('span', { class: 'profile-hint', text: 'Optional. Square photos look best.' })),
+          fileInput),
+        form,
+        h('div', { class: 'profile-card rows-card' },
+          h('div', { class: 'prow' }, h('span', { text: 'Email' }), h('span', { text: p.email || (S.session && S.session.user && S.session.user.email) || '' })),
+          h('div', { class: 'prow' }, h('span', { text: 'Role' }), h('span', { text: roleText }))),
+        h('button', { class: 'btn quiet signout-wide', type: 'button', onclick: signOut, text: 'Sign out' }))));
   }
 
   /* ── Management ──────────────────────────────────────────── */
@@ -423,8 +610,9 @@
       h('div', { class: 'brand' }, logoTile(), h('div', { class: 'brand-text' }, h('b', { text: 'Al Maqam' }), h('span', { text: 'Bookings' }))),
       nav,
       h('div', { class: 'me' },
-        h('span', { class: 'avatar', text: initial(displayName(S.profile)) }),
-        h('span', { class: 'me-text' }, h('b', { text: displayName(S.profile) }), h('span', { text: 'Manager' })),
+        h('button', { class: 'me-btn', type: 'button', 'aria-label': 'My profile', onclick: openProfile },
+          avatarEl(S.profile),
+          h('span', { class: 'me-text' }, h('b', { text: displayName(S.profile) }), h('span', { text: 'My profile' }))),
         h('button', { class: 'signout', type: 'button', onclick: signOut, text: 'Sign out' })));
     var main = h('main', { class: 'main' }, S.tab === 'team' ? teamPage() : bookingsPage());
     mount(h('div', { class: 'shell' }, sidebar, main));
@@ -545,7 +733,7 @@
           responses.length ? responses.map(function (r) {
             var a = r.answer === 'available' ? 'available' : r.answer === 'unavailable' ? 'unavailable' : 'none';
             return h('div', { class: 'crew-row' },
-              h('span', { class: 'who' }, h('span', { class: 'initial', text: initial(r.name) }), h('span', { text: r.name || 'Performer' })),
+              h('span', { class: 'who' }, avatarEl({ name: r.name || 'Performer', avatar_url: r.avatar_url }, 'initial'), h('span', { text: r.name || 'Performer' })),
               h('span', { class: 'ans ' + a, text: a === 'available' ? 'Available' : a === 'unavailable' ? 'Can\'t make it' : 'No reply yet' }));
           }) : h('p', { style: 'margin:0;color:#6B746F;font-size:14px', text: 'No performer replies yet.' })),
         h('div', { class: 'note-box' },
@@ -583,7 +771,7 @@
     function member(p, buttons) {
       var name = displayName(p);
       return h('div', { class: 'member' },
-        h('span', { class: 'avatar', text: initial(name) }),
+        avatarEl(p),
         h('span', { class: 'info' }, h('b', { text: name + (p.id === mine ? ' (you)' : '') }), h('span', { text: p.email || '' })),
         h('span', { class: 'tag', text: p.role === 'management' ? 'Management' : p.role === 'performer' ? 'Performer' : 'No role yet' }),
         p.id === mine ? null : h('span', { class: 'member-actions' }, buttons));
@@ -632,7 +820,6 @@
   }
 
   function renderPerformer() {
-    var name = displayName(S.profile);
     var open = S.events.filter(function (e) { return e.status === 'new' || !e.my_answer; });
     var confirmed = S.events.filter(function (e) { return e.status === 'confirmed' && e.my_answer; });
 
@@ -681,8 +868,8 @@
 
     mount(h('div', { class: 'perf' },
       h('header', { class: 'perf-head' },
-        h('div', null, h('div', { class: 'hello', text: 'As-salamu alaykum, ' + name }), h('h1', { text: 'My bookings' })),
-        h('span', { class: 'avatar', text: initial(name) })),
+        h('div', null, h('div', { class: 'hello', text: 'As-salamu alaykum, ' + firstName(S.profile) }), h('h1', { text: 'My bookings' })),
+        h('button', { class: 'avatar-btn', type: 'button', 'aria-label': 'My profile', onclick: openProfile }, avatarEl(S.profile))),
       body));
   }
 
