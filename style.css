@@ -2959,10 +2959,22 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) {
   .hero-v3-bg {
     top: 0;
-    height: 64%;
+    height: 70%;
+  }
+  .hero-v3-img {
+    object-position: 30% 40%;
+  }
+  .hero-v3-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(7,31,23,0.45) 0%,
+      rgba(7,31,23,0.05) 12%,
+      rgba(7,31,23,0.05) 48%,
+      var(--green-dark) 70%
+    );
   }
   .hero-v3-content {
-    padding-bottom: 6rem;
+    padding-bottom: 5rem;
   }
 }
 
