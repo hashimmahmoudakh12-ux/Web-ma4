@@ -374,3 +374,50 @@ form.profile-card > .btn { align-self: flex-start; min-width: 140px; }
   .me .signout { display: none; }
   .me-btn { flex: none; min-height: 44px; min-width: 44px; justify-content: center; }
 }
+
+/* ── Calendar ─────────────────────────────────── */
+.page { display: flex; flex-direction: column; gap: 20px; }
+.cal-card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cal-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--emerald); }
+.cal-nav { display: flex; gap: 6px; align-items: center; }
+.cal-nav button { min-width: 40px; min-height: 40px; border: 0; border-radius: 10px; background: #F1ECE0; color: var(--emerald); display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cal-nav .cal-today { padding: 0 14px; }
+.cal-legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+.cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legend i, .cal-dots i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.cal-legend i.ok, .cal-dots i.ok { background: #1F8A5B; }
+.cal-legend i.wait, .cal-dots i.wait { background: #D9A514; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #EEE8DA; border-left: 1px solid #EEE8DA; border-radius: 12px; overflow: hidden; }
+.cal-wd { padding: 8px 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; background: #FAF7EF; border-right: 1px solid #EEE8DA; border-bottom: 1px solid #EEE8DA; }
+.cal-cell { min-height: 96px; padding: 6px; border-right: 1px solid #EEE8DA; border-bottom: 1px solid #EEE8DA; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cal-cell.out { background: #FBF9F4; }
+.cal-cell.out .cal-num { color: #B4AE9F; }
+.cal-num { font-size: 13px; font-weight: 600; color: #3A4640; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+.cal-cell.today .cal-num { background: var(--emerald); color: #FFFFFF; }
+.cal-chips { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cal-chip { display: block; width: 100%; box-sizing: border-box; text-align: left; border: 0; border-radius: 6px; padding: 3px 6px; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.cal-chip { cursor: pointer; }
+.cal-chip.ok { background: #DDF0E5; color: #0B5A3C; }
+.cal-chip.wait { background: #FBEBC0; color: #6B4500; }
+.cal-more { font-size: 11px; color: var(--muted); padding-left: 4px; }
+.cal-dots { display: none; gap: 3px; justify-content: center; }
+.cal-agenda { display: flex; flex-direction: column; border-top: 1px solid #EEE8DA; padding-top: 6px; }
+.cal-row { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border: 0; border-bottom: 1px solid #F1ECE0; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.cal-row:last-child { border-bottom: 0; }
+button.cal-row { cursor: pointer; border-radius: 10px; }
+button.cal-row:hover { background: #FBF8F0; }
+.cal-row .event-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cal-tag { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 980px; }
+.cal-tag.ok { background: #DDF0E5; color: #0B5A3C; }
+.cal-tag.wait { background: #FBEBC0; color: #6B4500; }
+.cal-empty { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+button.cal-chip:focus-visible, button.cal-row:focus-visible, .cal-nav button:focus-visible { outline: 3px solid rgba(11,107,71,0.45); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .cal-card { padding: 14px 10px; }
+  .cal-cell { min-height: 52px; padding: 4px 2px; align-items: center; }
+  .cal-chips { display: none; }
+  .cal-dots { display: flex; }
+  .cal-wd { font-size: 11px; padding: 6px 2px; }
+}
+.perf-body .cal-head h2 { margin: 0; font-size: 22px; font-weight: 700; text-transform: none; letter-spacing: -0.02em; color: var(--emerald); }

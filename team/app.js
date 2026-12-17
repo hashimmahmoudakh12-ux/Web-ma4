@@ -14,6 +14,9 @@
     search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     music: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>',
     briefcase: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg>',
+    calendar: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    chevL: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+    chevR: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
     clock: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     blocked: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>',
     check: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
@@ -671,6 +674,8 @@
     var nav = h('nav', { class: 'side-nav', 'aria-label': 'Sections' },
       h('button', { type: 'button', 'aria-current': S.tab === 'bookings' ? 'page' : null, onclick: function () { S.tab = 'bookings'; renderManager(); } },
         icon('list'), h('span', { class: 'label', text: 'Bookings' }), newCount ? h('span', { class: 'count', text: String(newCount) }) : null),
+      h('button', { type: 'button', 'aria-current': S.tab === 'calendar' ? 'page' : null, onclick: function () { S.tab = 'calendar'; renderManager(); } },
+        icon('calendar'), h('span', { class: 'label', text: 'Calendar' })),
       h('button', { type: 'button', 'aria-current': S.tab === 'team' ? 'page' : null, onclick: function () { S.tab = 'team'; renderManager(); } },
         icon('users'), h('span', { class: 'label', text: 'Team' }), pendingTeam ? h('span', { class: 'count', text: String(pendingTeam) }) : null));
     var sidebar = h('aside', { class: 'sidebar' },
@@ -681,8 +686,87 @@
           avatarEl(S.profile),
           h('span', { class: 'me-text' }, h('b', { text: displayName(S.profile) }), h('span', { text: 'My profile' }))),
         h('button', { class: 'signout', type: 'button', onclick: signOut, text: 'Sign out' })));
-    var main = h('main', { class: 'main' }, S.tab === 'team' ? teamPage() : bookingsPage());
+    var main = h('main', { class: 'main' }, S.tab === 'team' ? teamPage() : S.tab === 'calendar' ? managerCalendarPage() : bookingsPage());
     mount(h('div', { class: 'shell' }, sidebar, main));
+  }
+
+  /* ── Calendar ────────────────────────────────────────────── */
+
+  var WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  // items: [{ id, date: 'YYYY-MM-DD', title, time, sub, confirmed: bool }]; onPick(id) optional
+  function calendarCard(items, onPick, rerender) {
+    if (!S.calMonth) { var t = today(); S.calMonth = new Date(t.getFullYear(), t.getMonth(), 1); }
+    var m = S.calMonth;
+    var first = new Date(m.getFullYear(), m.getMonth(), 1);
+    var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+    var todayKey = ymd(today());
+    var byDay = {};
+    items.forEach(function (it) { if (it.date) (byDay[it.date] = byDay[it.date] || []).push(it); });
+    Object.keys(byDay).forEach(function (k) { byDay[k].sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); }); });
+
+    function go(delta) { return function () { S.calMonth = new Date(m.getFullYear(), m.getMonth() + delta, 1); rerender(); }; }
+    function chip(it) {
+      var cls = 'cal-chip ' + (it.confirmed ? 'ok' : 'wait');
+      var label = (it.time ? fmtTime(it.time) + ' ' : '') + it.title;
+      return onPick
+        ? h('button', { class: cls, type: 'button', title: label, onclick: function () { onPick(it.id); }, text: label })
+        : h('span', { class: cls, title: label, text: label });
+    }
+
+    var cells = [];
+    for (var i = 0; i < 42; i++) {
+      var d = new Date(start); d.setDate(start.getDate() + i);
+      if (i >= 35 && d.getMonth() !== m.getMonth()) break;
+      var key = ymd(d), evs = byDay[key] || [];
+      var cls = 'cal-cell' + (d.getMonth() !== m.getMonth() ? ' out' : '') + (key === todayKey ? ' today' : '');
+      cells.push(h('div', { class: cls },
+        h('span', { class: 'cal-num', text: String(d.getDate()) }),
+        evs.length ? h('div', { class: 'cal-chips' }, evs.slice(0, 2).map(chip), evs.length > 2 ? h('span', { class: 'cal-more', text: '+' + (evs.length - 2) + ' more' }) : null) : null,
+        evs.length ? h('div', { class: 'cal-dots', 'aria-hidden': 'true' }, evs.slice(0, 3).map(function (it) { return h('i', { class: it.confirmed ? 'ok' : 'wait' }); })) : null));
+    }
+
+    var monthItems = items.filter(function (it) { var d = parseDate(it.date); return d && d.getFullYear() === m.getFullYear() && d.getMonth() === m.getMonth(); })
+      .sort(function (a, b) { return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); });
+
+    var agenda = monthItems.length
+      ? h('div', { class: 'cal-agenda' }, monthItems.map(function (it) {
+          var inner = [dateBox({ event_date: it.date }, !it.confirmed),
+            h('div', { class: 'event-text' }, h('b', { text: it.title }),
+              h('span', { text: (it.time ? fmtTime(it.time) + ' · ' : '') + (it.sub || '') })),
+            h('span', { class: 'cal-tag ' + (it.confirmed ? 'ok' : 'wait'), text: it.confirmed ? 'Confirmed' : 'Not confirmed' })];
+          return onPick
+            ? h('button', { class: 'cal-row', type: 'button', onclick: function () { onPick(it.id); } }, inner)
+            : h('div', { class: 'cal-row' }, inner);
+        }))
+      : h('p', { class: 'cal-empty', text: 'No events in ' + MONTHS_LONG[m.getMonth()] + '.' });
+
+    return h('section', { class: 'cal-card', 'aria-label': 'Calendar' },
+      h('div', { class: 'cal-head' },
+        h('h2', { text: MONTHS_LONG[m.getMonth()] + ' ' + m.getFullYear() }),
+        h('div', { class: 'cal-nav' },
+          h('button', { type: 'button', class: 'cal-today', onclick: function () { S.calMonth = null; rerender(); }, text: 'Today' }),
+          h('button', { type: 'button', 'aria-label': 'Previous month', onclick: go(-1) }, icon('chevL')),
+          h('button', { type: 'button', 'aria-label': 'Next month', onclick: go(1) }, icon('chevR')))),
+      h('div', { class: 'cal-legend' },
+        h('span', null, h('i', { class: 'ok' }), 'Confirmed'),
+        h('span', null, h('i', { class: 'wait' }), 'Not confirmed yet')),
+      h('div', { class: 'cal-grid' },
+        WEEKDAYS.map(function (w) { return h('div', { class: 'cal-wd', text: w }); }),
+        cells),
+      agenda);
+  }
+
+  function managerCalendarPage() {
+    var items = S.bookings.filter(function (b) { return b.status !== 'declined'; }).map(function (b) {
+      return { id: b.id, date: b.event_date, time: b.start_time, title: b.event_type, sub: [b.venue, b.client_name].filter(Boolean).join(' · '), confirmed: b.status === 'confirmed' || b.status === 'completed' };
+    });
+    return h('div', { class: 'page' },
+      h('div', { class: 'page-head' }, h('div', null, h('h1', { text: 'Calendar' }), h('p', { text: 'Every event by date. Tap one to open it.' }))),
+      calendarCard(items, function (id) { S.tab = 'bookings'; S.filter = 'all'; S.search = ''; S.selectedId = id; S.sheetOpen = true; renderManager(); window.scrollTo(0, 0); }, renderManager));
   }
 
   function bookingsPage() {
@@ -914,7 +998,11 @@
     var unanswered = open.filter(function (e) { return !e.my_answer; });
     var answered = open.filter(function (e) { return e.my_answer; });
 
+    var calItems = S.events.map(function (e) {
+      return { id: e.id, date: e.event_date, time: e.start_time, title: e.event_type, sub: e.venue || '', confirmed: e.status === 'confirmed' };
+    });
     var body = h('div', { class: 'perf-body' },
+      S.events.length ? calendarCard(calItems, null, renderPerformer) : null,
       unanswered.length ? [h('h2', { class: 'attn', text: 'Needs your answer' }), unanswered.map(askCard)] : null,
       answered.length ? [h('h2', { text: 'Waiting for management' }), answered.map(askCard)] : null,
       h('h2', { text: 'Confirmed' }),
