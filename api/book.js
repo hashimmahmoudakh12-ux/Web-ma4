@@ -72,7 +72,6 @@ module.exports = async (req, res) => {
     ['Event', saved.event_type],
     ['When', when],
     ['Where', saved.venue],
-    ['Guests', saved.guests],
   ];
 
   try {

@@ -873,7 +873,7 @@
         h('div', { class: 'rows' },
           h('div', { class: 'row' }, h('span', { text: 'When' }), h('span', { text: fmtDate(b.event_date) + (b.start_time ? ', ' + fmtTime(b.start_time) : '') })),
           h('div', { class: 'row' }, h('span', { text: 'Where' }), h('span', { text: b.venue || 'Not given' })),
-          h('div', { class: 'row' }, h('span', { text: 'Guests' }), h('span', { text: b.guests || 'Not given' })),
+          b.guests ? h('div', { class: 'row' }, h('span', { text: 'Guests' }), h('span', { text: b.guests })) : null,
           h('div', { class: 'row' }, h('span', { text: 'Client' }), h('span', null,
             h('span', { text: b.client_name || '' }), h('br'),
             b.client_email ? h('a', { href: 'mailto:' + b.client_email, text: b.client_email }) : null,
